@@ -1,0 +1,58 @@
+section.root { min-width:0; color:var(--text); background:var(--surface); border-color:var(--border); }
+section.root :global(.admin-panel-head) { background:var(--surface); border-color:var(--border); }
+.voucherGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; }
+.voucherCard { min-width:0; padding:20px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); }
+.voucherHeading,.editorHeading { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.voucherHeading h4,.editorHeading h3 { margin:0; color:var(--text); font-size:1.0625rem; font-weight:650; }
+.stockBadge { padding:5px 9px; border:1px solid var(--border); border-radius:6px; font-size:.8125rem; line-height:1.5; color:var(--accent); background:var(--surface); }
+.stockBadge[data-empty=true] { color:var(--text-muted); }
+.voucherCounts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:20px 0; }
+.voucherCounts dt { color:var(--text-muted); font-size:.8125rem; line-height:1.6; }
+.voucherCounts dd { margin:6px 0 0; color:var(--text); font-size:1.5rem; font-weight:650; font-variant-numeric:tabular-nums; }
+.voucherCounts>div:last-child dd { color:var(--accent); }
+.voucherActions { display:flex; gap:10px; flex-wrap:wrap; }
+.secondaryButton,.deleteButton { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 14px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); font:inherit; font-size:.875rem; line-height:1.5; cursor:pointer; }
+.secondaryButton:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+.deleteButton { color:var(--danger,#db4b4b); border-color:color-mix(in srgb,var(--danger,#db4b4b) 35%,var(--border)); }
+.deleteButton:hover:not(:disabled) { background:color-mix(in srgb,var(--danger,#db4b4b) 9%,var(--surface)); }
+.secondaryButton:disabled,.deleteButton:disabled { opacity:.5; cursor:not-allowed; }
+.cardNote,.empty { color:var(--text-muted); font-size:.875rem; line-height:1.7; margin:12px 0 0; }
+.root .voucherEditor { margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; padding:24px; border:0; border-radius:12px; background:var(--surface); }
+.editorDialog { box-sizing:border-box; width:min(620px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); margin:auto; padding:0; overflow:auto; border:1px solid var(--border); border-radius:14px; color:var(--text); background:var(--surface); box-shadow:0 24px 80px #0005; }
+.editorDialog::backdrop { background:#0009; backdrop-filter:blur(3px); }
+.full,.editorError,.editorActions { grid-column:1/-1; }
+.editorError { margin:0; padding:12px; border:1px solid var(--danger,#dc5555); border-radius:8px; color:var(--text); font-size:.875rem; line-height:1.7; }
+.editorActions { display:flex; justify-content:flex-end; gap:12px; }
+.fee { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; margin:14px 0 0; border-block:1px solid var(--border); font-size:.875rem; color:var(--text-muted); }
+.fee strong { color:var(--accent); font-size:1.25rem; font-variant-numeric:tabular-nums; }
+.editorHeading,.quantityPreview,.voucherEditor>button { grid-column:1/-1; }
+.quantityPreview { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--border); color:var(--text-muted); font-size:.9375rem; }
+.quantityPreview strong { color:var(--accent); font-size:1.25rem; }
+.deletePanel { margin-top:20px; padding:20px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); }
+.deletePanel h3 { margin:0 0 10px; font-size:1.125rem; }
+.deletePanel p { margin:0 0 16px; color:var(--text-muted); line-height:1.75; }
+@media(max-width:600px) { .root .voucherEditor { grid-template-columns:minmax(0,1fr); padding:16px; } .voucherCard { padding:16px; } .voucherActions>button { flex:1; } }
+section.root :global(.inventory-intro) { color: var(--text-muted); font-size: 0.875rem; line-height: 1.8; margin-top: 7px; }
+section.root :global(.inventory-manager-grid) { align-items: start; gap: 20px; padding: 3px 22px 22px; }
+section.root :global(.inventory-manager-grid[data-single=true]) { grid-template-columns: minmax(0, 1fr); }
+section.root :global(.inventory-column) { min-width: 0; background: var(--surface); border-color: var(--border); border-radius: 11px; padding: 18px; }
+:global(:root[data-theme=dark]) section.root :global(.inventory-column) { background:var(--surface); border-color:var(--border); }
+section.root :global(.inventory-subhead) { align-items: center; gap: 13px; margin-bottom: 16px; flex-wrap: wrap; }
+section.root :global(.inventory-subhead h3) { color: var(--text); font-size: 1rem; font-weight: 650; }
+section.root :global(.inventory-subhead span) { color: var(--text-muted); font-size: 0.875rem; line-height: 1.6; font-weight: 500; }
+section.root :global(.inventory-stock-row) { min-width: 0; border-color: var(--border); background: var(--surface-2); border-radius: 8px; padding: 13px; gap: 14px; }
+section.root :global(.inventory-stock-row strong) { color: var(--text); font-size: 0.875rem; font-weight: 600; line-height: 1.6; }
+section.root :global(.inventory-stock-row small) { color: var(--text-muted); font-size: 0.875rem; line-height: 1.8; }
+section.root :global(.inventory-stock-row b) { color: var(--accent); font-size: 0.875rem; font-weight: 550; white-space: normal; line-height: 1.6; }
+section.root :global(.inventory-form) { border-color: var(--border); padding-top: 19px; gap: 16px; }
+section.root :global(.inventory-form label) { color: var(--text-muted); font-size: 0.875rem; font-weight: 500; gap: 8px; line-height: 1.7; }
+section.root :global(.inventory-form small) { color: var(--text-muted); font-size: 0.875rem; line-height: 1.8; font-weight: 400; }
+section.root :global(.inventory-form input), section.root :global(.inventory-form select), section.root :global(.inventory-form textarea) { min-width: 0; max-width: 100%; color: var(--text); border-color: var(--border); background: var(--surface); border-radius: 7px; padding: 11px 12px; font-size: 0.875rem; font-weight: 400; }
+section.root :global(.inventory-form textarea) { line-height: 1.85; min-height: 125px; resize: vertical; }
+section.root :global(.inventory-form textarea)::placeholder { color: var(--text-muted); opacity: 1; }
+section.root :global(.inventory-form .primary-button) { min-height: 43px; color: var(--on-accent); background: var(--accent); border: 1px solid var(--border); border-radius: 7px; box-shadow: none; font-size: 0.875rem; }
+section.root :is(button,input,select,textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.message { margin: 0 22px 22px; border: 1px solid var(--border); border-radius: 8px; padding: 12px 15px; color: var(--text-muted); background: var(--surface); font-size: 0.875rem; line-height: 1.75; overflow-wrap: anywhere; }
+.message[data-outcome=error] { color: var(--text-muted); border-color: var(--border); background: var(--surface-2); }
+@media(max-width:1100px) { section.root :global(.inventory-manager-grid) { grid-template-columns: minmax(0,1fr); } }
+@media(max-width:600px) { section.root :global(.inventory-manager-grid) { padding-inline: 15px; gap: 15px; } section.root :global(.inventory-column) { padding: 15px; } section.root :global(.inventory-stock-row) { align-items: start; flex-direction: column; gap: 8px; } section.root :global(.inventory-stock-row b) { text-align: left; } .message { margin-inline: 15px; } }

@@ -1,0 +1,26 @@
+.strip { --product-gap: 24px; --product-columns: 3; --visible-products: min(var(--product-columns), max(1, calc(var(--product-count) - 1))); min-width: 0; }
+.viewport { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 6px 0 14px; }
+.viewport::-webkit-scrollbar { display: none; }
+.viewport[data-draggable='true'] { cursor:grab; user-select:none; }
+.viewport[data-dragging='true'], .viewport[data-dragging='true'] * { cursor:grabbing; }
+.track { display: flex; align-items: stretch; gap: var(--product-gap); }
+.item { flex: 0 0 calc((100% - (var(--visible-products) - 1) * var(--product-gap)) / var(--visible-products)); min-width: 0; }
+.item > article, .item > a { height: 100%; }
+.controls { display:flex; justify-content:flex-end; gap:8px; margin-bottom:6px; }
+.controls button { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; border:1px solid var(--border); border-radius:10px; background:var(--surface-2); color:var(--text); cursor:pointer; transition:border-color 180ms ease, color 180ms ease; }
+.controls button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.controls svg { width:22px; height:22px; }
+.viewport:focus-within { outline: 1px solid transparent; }
+.strip[data-loop='false'] { --visible-products: 1; }
+.strip[data-compact='true'] { --product-gap:16px; }
+.strip[data-compact='true'] .item { flex-basis:min(100%, clamp(260px, calc((100cqi - 48px) / 4), 340px)); }
+.controls button:disabled { opacity:.4; cursor:default; }
+.controls button:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+@media (min-width: 1700px) { .strip { --product-columns: 4; } }
+@media (max-width: 1200px) { .strip { --product-columns: 2; } }
+@media (max-width: 900px) { .strip { --product-columns: 1; --product-gap: 20px; } }
+@media (prefers-reduced-motion: reduce) {
+  .controls { display:none; }
+  .viewport { overflow: visible; }
+  .track { display: grid; grid-template-columns: repeat(min(var(--product-columns), var(--product-count)), minmax(0, 1fr)); }
+}

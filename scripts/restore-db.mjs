@@ -1,5 +1,5 @@
 import './load-local-env.mjs';
-import { restoreDatabase } from '../lib/sqlite-backup.ts';
+import { restoreDatabase } from '../lib/storage/sqlite-backup.ts';
 
 const [backupPath, destinationDirectory] = process.argv.slice(2);
 if (!backupPath || !destinationDirectory) {

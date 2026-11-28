@@ -1,0 +1,3 @@
+export type MediaFile={type:string;size:number};
+export function validateMediaSelection(files:readonly MediaFile[],existingCount:number):'limit'|'format'|null {if(files.length+existingCount>12)return 'limit';if(files.some(file=>!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size<=0||file.size>5*1024*1024))return 'format';return null;}
+export function moveMediaIds(ids:readonly string[],id:string,offset:number):string[]{const next=[...ids];const index=next.indexOf(id);const target=index+offset;if(index<0||target<0||target>=next.length)return next;[next[index],next[target]]=[next[target],next[index]];return next;}

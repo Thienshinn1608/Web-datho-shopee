@@ -1,0 +1,455 @@
+{
+  "date": "2026-11-20",
+  "scope": "Admin product and account stock management",
+  "preview": "http://127.0.0.1:3000/admin/products",
+  "routes": [
+    "/admin/products",
+    "/admin/products?tab=categories",
+    "/admin/inventory"
+  ],
+  "implementation": {
+    "productStockActions": "Add stock next to each product; edit and media workflow preserved",
+    "counts": [
+      "available",
+      "reserved",
+      "sold"
+    ],
+    "manual": "Add quantity or import unique internal capacity codes; account contents entered at fulfillment",
+    "instant": "Import one actual account or delivery code per line",
+    "shopee": "Separate collapsible inventory section; reconciliation and quarantine remain visible outside it",
+    "backend": "Existing inventory API, PostgreSQL schema and permissions preserved"
+  },
+  "verification": {
+    "typecheck": "PASS",
+    "scopedEslint": "PASS",
+    "focusedTests": {
+      "passed": 24,
+      "failed": 0
+    },
+    "responsive": {
+      "cases": [
+        {
+          "theme": "dark",
+          "viewportWidth": 320,
+          "viewportHeight": 900,
+          "dialogWidth": 284,
+          "dialogHeight": 868,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(26, 25, 23)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "grid",
+          "pass": true
+        },
+        {
+          "theme": "dark",
+          "viewportWidth": 390,
+          "viewportHeight": 900,
+          "dialogWidth": 354,
+          "dialogHeight": 790.4375,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(26, 25, 23)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "grid",
+          "pass": true
+        },
+        {
+          "theme": "dark",
+          "viewportWidth": 768,
+          "viewportHeight": 900,
+          "dialogWidth": 600,
+          "dialogHeight": 730.5625,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(26, 25, 23)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "grid",
+          "pass": true
+        },
+        {
+          "theme": "dark",
+          "viewportWidth": 1024,
+          "viewportHeight": 900,
+          "dialogWidth": 600,
+          "dialogHeight": 730.5625,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(26, 25, 23)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "grid",
+          "pass": true
+        },
+        {
+          "theme": "dark",
+          "viewportWidth": 1440,
+          "viewportHeight": 900,
+          "dialogWidth": 600,
+          "dialogHeight": 730.5625,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(26, 25, 23)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "table-row",
+          "pass": true
+        },
+        {
+          "theme": "dark",
+          "viewportWidth": 1920,
+          "viewportHeight": 900,
+          "dialogWidth": 600,
+          "dialogHeight": 730.5625,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(26, 25, 23)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "table-row",
+          "pass": true
+        },
+        {
+          "theme": "light",
+          "viewportWidth": 320,
+          "viewportHeight": 900,
+          "dialogWidth": 284,
+          "dialogHeight": 868,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(255, 255, 255)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "grid",
+          "pass": true
+        },
+        {
+          "theme": "light",
+          "viewportWidth": 390,
+          "viewportHeight": 900,
+          "dialogWidth": 354,
+          "dialogHeight": 790.4375,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(255, 255, 255)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "grid",
+          "pass": true
+        },
+        {
+          "theme": "light",
+          "viewportWidth": 768,
+          "viewportHeight": 900,
+          "dialogWidth": 600,
+          "dialogHeight": 730.5625,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(255, 255, 255)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "grid",
+          "pass": true
+        },
+        {
+          "theme": "light",
+          "viewportWidth": 1024,
+          "viewportHeight": 900,
+          "dialogWidth": 600,
+          "dialogHeight": 730.5625,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(255, 255, 255)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "grid",
+          "pass": true
+        },
+        {
+          "theme": "light",
+          "viewportWidth": 1440,
+          "viewportHeight": 900,
+          "dialogWidth": 600,
+          "dialogHeight": 730.5625,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(255, 255, 255)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "table-row",
+          "pass": true
+        },
+        {
+          "theme": "light",
+          "viewportWidth": 1920,
+          "viewportHeight": 900,
+          "dialogWidth": 600,
+          "dialogHeight": 730.5625,
+          "insideViewport": true,
+          "dialogOverflow": false,
+          "pageOverflow": false,
+          "background": "rgb(255, 255, 255)",
+          "focusInside": true,
+          "minControlHeight": 46,
+          "tabInside": true,
+          "closeRestored": true,
+          "rowDisplay": "table-row",
+          "pass": true
+        }
+      ],
+      "failures": [],
+      "pageErrors": [],
+      "realInventoryWrites": 0,
+      "verification": "DOM, computed geometry and live interactions; no screenshots"
+    },
+    "functional": {
+      "checks": [
+        {
+          "name": "Manual product identified in modal",
+          "pass": true
+        },
+        {
+          "name": "Reject quantity 0",
+          "pass": true
+        },
+        {
+          "name": "Reject quantity 501",
+          "pass": true
+        },
+        {
+          "name": "Reject quantity 1.5",
+          "pass": true
+        },
+        {
+          "name": "Invalid quantities did not send POST",
+          "pass": true
+        },
+        {
+          "name": "Duplicate lines rejected locally",
+          "pass": true
+        },
+        {
+          "name": "Blank lines trimmed before counting",
+          "pass": true
+        },
+        {
+          "name": "Manual preview predicts availability",
+          "pass": true
+        },
+        {
+          "name": "API error retains modal and quantity",
+          "pass": true
+        },
+        {
+          "name": "Escape blocked while saving",
+          "pass": true
+        },
+        {
+          "name": "Close disabled while saving",
+          "pass": true
+        },
+        {
+          "name": "Double submission blocked",
+          "pass": true
+        },
+        {
+          "name": "Retry uses the same manual batch",
+          "pass": true
+        },
+        {
+          "name": "Manual quantity maps to unique capacity entries",
+          "pass": true
+        },
+        {
+          "name": "Manual success refreshes visible stock count",
+          "pass": true
+        },
+        {
+          "name": "Instant delivery accepts real content, not arbitrary quantity",
+          "pass": true
+        },
+        {
+          "name": "List limit of 500 enforced",
+          "pass": true
+        },
+        {
+          "name": "Instant import sends trimmed content to the selected product endpoint",
+          "pass": true
+        },
+        {
+          "name": "Instant success refreshes visible count",
+          "pass": true
+        }
+      ],
+      "failures": [],
+      "pageErrors": [],
+      "interceptedPosts": 3,
+      "realInventoryWrites": 0,
+      "liveInitialReadStatus": 200
+    },
+    "navigation": {
+      "checks": [
+        {
+          "name": "Product search retains matching products",
+          "pass": true
+        },
+        {
+          "name": "Search empty state",
+          "pass": true
+        },
+        {
+          "name": "Clearing search restores list",
+          "pass": true
+        },
+        {
+          "name": "New product editor preserved",
+          "pass": true
+        },
+        {
+          "name": "Edit product preserved",
+          "pass": true
+        },
+        {
+          "name": "Edit targets the selected product",
+          "pass": true
+        },
+        {
+          "name": "Product image upload UI preserved",
+          "pass": true
+        },
+        {
+          "name": "Category navigation and active tab",
+          "pass": true
+        },
+        {
+          "name": "Category table layout preserved",
+          "pass": true
+        },
+        {
+          "name": "Inventory navigation and active tab",
+          "pass": true
+        },
+        {
+          "name": "Shopee stock starts collapsed",
+          "pass": true
+        },
+        {
+          "name": "Shopee account import still accessible",
+          "pass": true
+        },
+        {
+          "name": "Stock import available from inventory route",
+          "pass": true
+        },
+        {
+          "name": "Inventory route Dark/Light responsive without page overflow",
+          "pass": true
+        },
+        {
+          "name": "Catalog navigation translated",
+          "pass": true
+        },
+        {
+          "name": "Stock form translated",
+          "pass": true
+        }
+      ],
+      "failures": [],
+      "inventoryLayout": [
+        {
+          "theme": "dark",
+          "viewportWidth": 320,
+          "pageOverflow": false
+        },
+        {
+          "theme": "dark",
+          "viewportWidth": 390,
+          "pageOverflow": false
+        },
+        {
+          "theme": "dark",
+          "viewportWidth": 768,
+          "pageOverflow": false
+        },
+        {
+          "theme": "dark",
+          "viewportWidth": 1440,
+          "pageOverflow": false
+        },
+        {
+          "theme": "light",
+          "viewportWidth": 320,
+          "pageOverflow": false
+        },
+        {
+          "theme": "light",
+          "viewportWidth": 390,
+          "pageOverflow": false
+        },
+        {
+          "theme": "light",
+          "viewportWidth": 768,
+          "pageOverflow": false
+        },
+        {
+          "theme": "light",
+          "viewportWidth": 1440,
+          "pageOverflow": false
+        }
+      ],
+      "pageErrors": [],
+      "apiFailures": [],
+      "mutationsBlocked": 0,
+      "realInventoryWrites": 0
+    }
+  },
+  "limits": {
+    "realInventoryWrites": 0,
+    "postResponses": "Intercepted inside isolated browser contexts; no production or development stock altered",
+    "screenshots": "Not captured according to current instruction",
+    "productionBuild": "Not run according to current instruction",
+    "missingProductMedia": {
+      "requests": 7,
+      "uniqueFiles": 4,
+      "status": 404,
+      "handling": "Existing image fallback verified; original media files not repaired in this task"
+    },
+    "scopeCompletion": "Admin stock UI only; overall Master Goal not declared complete"
+  }
+}

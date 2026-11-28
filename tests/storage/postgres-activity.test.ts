@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import test from 'node:test';
+import {readActivityFilter} from '../../lib/admin/activity.ts';
+import {CommerceError} from '../../lib/commerce/types.ts';
+import {createPostgresActivityStore} from '../../lib/storage/postgres-activity.ts';
+import {createPostgresContentStore} from '../../lib/storage/postgres-content.ts';
+import {createPostgresStaffStore} from '../../lib/storage/postgres-operational.ts';
+import {createPostgresPool,migratePostgres,postgresIdentifier} from '../../lib/storage/postgres.ts';
+
+test('activity filters validate dates, domains, query limits and bounded pagination',()=>{
+  assert.deepEqual(readActivityFilter(new URLSearchParams()),{domain:'all',q:'',from:'',to:'',page:1,pageSize:20});
+  const invalid:Record<string,string>[]=[{domain:'users;DROP'},{from:'2026-02-30'},{from:'bad'},{from:'2026-11-20',to:'2026-11-19'},{q:'x'.repeat(121)},{page:'-1'},{pageSize:'0'},{q:'x'+String.fromCharCode(0)}];
+  for(const params of invalid)assert.throws(()=>readActivityFilter(new URLSearchParams(params)),CommerceError);
+  assert.equal(readActivityFilter(new URLSearchParams({from:'2024-02-29',pageSize:'999'})).pageSize,50);
+});
+const target=process.env.TEST_POSTGRES_URL;
+test('PostgreSQL consolidated audit is metadata-only with stable filtering and no write access',{skip:target?false:'Set TEST_POSTGRES_URL for isolated PG tests.',timeout:120000},async t=>{
+  const url=new URL(target!);assert.ok(['127.0.0.1','localhost','[::1]'].includes(url.hostname));assert.match(url.pathname,/test|fixture/);
+  const schema='thienstore_test_'+randomUUID().replaceAll('-','');
+  const pool=createPostgresPool({DATABASE_URL:target!,NODE_ENV:'test',POSTGRES_SCHEMA:schema,POSTGRES_POOL_MAX:'4'});
+  t.after(async()=>{try{await pool.query('DROP SCHEMA IF EXISTS '+postgresIdentifier(schema)+' CASCADE');}finally{await pool.end();}});
+  await migratePostgres(pool,{schema});
+  const activity=createPostgresActivityStore(pool),content=createPostgresContentStore(pool),staff=createPostgresStaffStore(pool);
+  assert.equal((await activity.listActivity(new URLSearchParams())).total,0);
+  const doc=await content.saveDocument({slug:'synthetic-activity',kind:'page',title:'Synthetic activity content',summary:'',body:'PRIVATE_BODY_NOT_IN_ACTIVITY',status:'draft',target:'',linkLabel:'',position:0},'bootstrap');
+  await staff.saveRole({name:'Synthetic audit reader',description:'PRIVATE_ROLE_DESCRIPTION',permissions:['audit.read']},undefined,'bootstrap');
+  const commerceId=randomUUID(),targetId=randomUUID();
+  await pool.query("INSERT INTO commerce_audit(id,action,target_id,details,created_at) VALUES($1,'product.saved',$2,$3,'2026-11-19T09:00:00Z')",[commerceId,targetId,JSON.stringify({actor:'bootstrap',credential:'PRIVATE_SECRET_NOT_IN_ACTIVITY',email:'private@example.test'})]);
+  await pool.query("INSERT INTO commerce_audit(id,action,target_id,details,created_at) VALUES($1,'legacy.unknown',$2,'{}','2026-11-18T23:59:59Z')",[randomUUID(),targetId]);
+  const all=await activity.listActivity(new URLSearchParams());assert.equal(all.total,4);assert.equal(all.items.length,4);assert.equal(new Set(all.items.map(row=>row.id)).size,4);
+  const raw=JSON.stringify(all);for(const value of['PRIVATE_BODY','PRIVATE_ROLE','PRIVATE_SECRET','private@example.test','details','snapshot','password'])assert.equal(raw.includes(value),false,value);
+  assert.ok(all.items.some(row=>row.domain==='commerce'&&row.actor===null));
+  assert.ok(all.items.some(row=>row.domain==='content'&&row.actor==='bootstrap'&&row.targetId===doc.document.id));
+  const page=await activity.listActivity(new URLSearchParams({domain:'commerce',from:'2026-11-19',to:'2026-11-19',pageSize:'1',page:'999'}));
+  assert.equal(page.total,1);assert.equal(page.page,1);assert.equal(page.items[0].action,'product.saved');assert.equal(page.items[0].createdAt,'2026-11-19T09:00:00.000Z');
+  assert.equal((await activity.listActivity(new URLSearchParams({q:targetId}))).total,2);
+  assert.equal((await activity.listActivity(new URLSearchParams({q:"' OR 1=1 --"}))).total,0);
+  const second=await activity.listActivity(new URLSearchParams({page:'2',pageSize:'2'}));assert.equal(second.page,2);assert.equal(second.items.length,2);
+  assert.equal((await pool.query('SELECT count(*)::integer AS count FROM commerce_audit')).rows[0].count,2);
+});

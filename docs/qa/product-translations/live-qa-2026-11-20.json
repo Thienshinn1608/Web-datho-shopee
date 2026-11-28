@@ -1,0 +1,306 @@
+{
+  "checkedAt": "2026-11-20T13:28:50.130Z",
+  "scope": "isolated synthetic PostgreSQL schema; real local HTTP/browser and MyMemory",
+  "checks": [
+    {
+      "name": "isolated localhost server and migration readiness",
+      "status": "PASS"
+    },
+    {
+      "name": "real Admin login",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin source form saves and queues only name/description without pressing Translate",
+      "status": "PASS"
+    },
+    {
+      "name": "real no-key MyMemory results saved in PostgreSQL",
+      "status": "PASS"
+    },
+    {
+      "name": "localized public API keeps identifiers, prices, duration, stock and fulfillment unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "name-only Admin update automatically translates only changed name and retains manual description",
+      "status": "PASS"
+    },
+    {
+      "name": "customer VI/EN switch uses saved text without document reload or provider requests",
+      "status": "PASS"
+    },
+    {
+      "name": "legacy UUID links redirect to public slug and preserve query",
+      "status": "PASS"
+    },
+    {
+      "name": "category delete confirmation and cancellation use real API",
+      "status": "PASS"
+    },
+    {
+      "name": "product delete removes listing and preserves original database row",
+      "status": "PASS"
+    },
+    {
+      "name": "voucher edit popup prefills quantity and saves both price and stock",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin enters a new voucher code, price and quantity through real form",
+      "status": "PASS"
+    },
+    {
+      "name": "homepage shows newly saved voucher and updated service prices",
+      "status": "PASS"
+    },
+    {
+      "name": "real customer Shopee form orders new code using saved price plus fixed warranty without multiplying quantity",
+      "status": "PASS"
+    },
+    {
+      "name": "Shopee page reflects edited price; existing order fee and reserved voucher remain protected",
+      "status": "PASS"
+    },
+    {
+      "name": "voucher confirmed deletion removes offer but keeps original PostgreSQL history",
+      "status": "PASS"
+    },
+    {
+      "name": "removed voucher can be explicitly restored from the add-code form",
+      "status": "PASS"
+    },
+    {
+      "name": "Dark/Light desktop tablet mobile layouts: 18 real page/editor combinations without horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "no browser page errors",
+      "status": "PASS"
+    }
+  ],
+  "layouts": [
+    {
+      "path": "/admin/products",
+      "theme": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "card": []
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "theme": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "card": [
+        {
+          "background": "rgb(37, 36, 33)",
+          "width": 298
+        },
+        {
+          "background": "rgb(37, 36, 33)",
+          "width": 298
+        }
+      ]
+    },
+    {
+      "path": "/san-pham/tai-khoan-hoc-tap-thu-nghiem",
+      "theme": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "card": []
+    },
+    {
+      "path": "/admin/products",
+      "theme": "dark",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "card": []
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "theme": "dark",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "card": [
+        {
+          "background": "rgb(37, 36, 33)",
+          "width": 312
+        },
+        {
+          "background": "rgb(37, 36, 33)",
+          "width": 312
+        }
+      ]
+    },
+    {
+      "path": "/san-pham/tai-khoan-hoc-tap-thu-nghiem",
+      "theme": "dark",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "card": []
+    },
+    {
+      "path": "/admin/products",
+      "theme": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "card": []
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "theme": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "card": [
+        {
+          "background": "rgb(37, 36, 33)",
+          "width": 346.65625
+        },
+        {
+          "background": "rgb(37, 36, 33)",
+          "width": 346.671875
+        }
+      ]
+    },
+    {
+      "path": "/san-pham/tai-khoan-hoc-tap-thu-nghiem",
+      "theme": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "card": []
+    },
+    {
+      "path": "/admin/products",
+      "theme": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "card": []
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "theme": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "card": [
+        {
+          "background": "rgb(238, 238, 240)",
+          "width": 298
+        },
+        {
+          "background": "rgb(238, 238, 240)",
+          "width": 298
+        }
+      ]
+    },
+    {
+      "path": "/san-pham/tai-khoan-hoc-tap-thu-nghiem",
+      "theme": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "card": []
+    },
+    {
+      "path": "/admin/products",
+      "theme": "light",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "card": []
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "theme": "light",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "card": [
+        {
+          "background": "rgb(238, 238, 240)",
+          "width": 312
+        },
+        {
+          "background": "rgb(238, 238, 240)",
+          "width": 312
+        }
+      ]
+    },
+    {
+      "path": "/san-pham/tai-khoan-hoc-tap-thu-nghiem",
+      "theme": "light",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "card": []
+    },
+    {
+      "path": "/admin/products",
+      "theme": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "card": []
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "theme": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "card": [
+        {
+          "background": "rgb(238, 238, 240)",
+          "width": 343.328125
+        },
+        {
+          "background": "rgb(238, 238, 240)",
+          "width": 343.328125
+        }
+      ]
+    },
+    {
+      "path": "/san-pham/tai-khoan-hoc-tap-thu-nghiem",
+      "theme": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "card": []
+    }
+  ],
+  "pageErrors": [],
+  "providerRequestsFromBrowser": 0,
+  "realTranslation": {
+    "name": "Test learning account",
+    "description": "Academic support and task management."
+  },
+  "voucherBackgrounds": {
+    "panel": "rgb(26, 25, 23)",
+    "column": "rgb(26, 25, 23)",
+    "card": "rgb(37, 36, 33)"
+  },
+  "status": "PASS",
+  "migrations": [
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "productionDataTouched": false,
+  "screenshotsTaken": false,
+  "cleanup": {
+    "schemaRemoved": true
+  }
+}

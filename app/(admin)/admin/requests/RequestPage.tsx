@@ -1,0 +1,6 @@
+import {requireAdminPage} from '@/lib/auth/admin-page';
+import {getStore} from '@/lib/storage/runtime';
+import AdminFrame from '../AdminFrame';
+import RequestList from './RequestList';
+export type RequestQuery={type?:string;status?:string;payment?:string;page?:string};
+export default async function RequestPage({searchParams,shopee=false}:{searchParams:Promise<RequestQuery>;shopee?:boolean}){await requireAdminPage('requests.read');const query=await searchParams;const type=shopee?'order':['order','account'].includes(query.type||'')?query.type:undefined;const status=['new','processing','completed','cancelled'].includes(query.status||'')?query.status:undefined;const payment=['pending','confirmed','not_required'].includes(query.payment||'')?query.payment:undefined;const requested=Number(query.page);const data=await getStore().listRequestsPage({type,status,paymentStatus:payment},Number.isSafeInteger(requested)&&requested>0?requested:1,25);return <AdminFrame title={shopee?'Quản lý đơn đặt Shopee':'Quản lý yêu cầu dịch vụ'} subtitle="Theo dõi, cập nhật và xử lý các yêu cầu đặt hộ và tài khoản của khách hàng."><RequestList data={data} filters={{type,status,payment}} shopee={shopee}/></AdminFrame>;}

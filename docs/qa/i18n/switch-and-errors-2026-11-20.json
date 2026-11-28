@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-20T14:42:05.522Z",
+  "checks": [
+    {
+      "name": "Homepage VI/EN switch, persistence and no full document reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Product API error remains localized after VI/EN switching",
+      "status": "PASS"
+    },
+    {
+      "name": "Authored announcements are preserved while system notification templates translate",
+      "status": "PASS"
+    },
+    {
+      "name": "Voucher API rejection displays English inside its modal without saving data",
+      "status": "PASS"
+    },
+    {
+      "name": "No browser exceptions",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "screenshotsTaken": false,
+  "businessDataMutations": false
+}

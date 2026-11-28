@@ -1,0 +1,1009 @@
+{
+  "phase": "baseline",
+  "checkedAt": "2026-11-20T14:00:47.343Z",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "finalPath": "/",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Đặt hộ ngay"
+        }
+      ],
+      "authoredCount": 15
+    },
+    {
+      "path": "/chinh-sach",
+      "status": 200,
+      "finalPath": "/chinh-sach",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Bản dự thảo quy trình thương mại, phiên bản 2026-11-18, đang chờ xác minh và phê duyệt."
+        },
+        {
+          "kind": "text",
+          "text": "Bản dự thảo chờ đơn vị vận hành phê duyệt"
+        },
+        {
+          "kind": "text",
+          "text": "Các mục dưới đây mô tả quy trình hiện được cấu hình trên website; chưa phải điều khoản thương mại đã được duyệt. Giá, quyền phân phối, thông tin đơn vị vận hành và quyền lợi bảo hành hoặc hoàn phí chưa được xác minh. Chào bán liên quan vẫn đóng cho đến khi được xác nhận."
+        },
+        {
+          "kind": "text",
+          "text": "Sản phẩm, giá và tồn kho"
+        },
+        {
+          "kind": "text",
+          "text": "Thông tin sản phẩm nêu giá bằng VND, thời hạn nếu có, thời gian bảo hành và hình thức giao. Giá cuối cùng và tồn kho được kiểm tra ở máy chủ khi tạo đơn. Đơn hàng lưu giá tại thời điểm mua; thay đổi giá sau đó không sửa đơn đã tạo."
+        },
+        {
+          "kind": "text",
+          "text": "Thanh toán và giữ hàng"
+        },
+        {
+          "kind": "text",
+          "text": "Đơn chưa thanh toán được giữ hàng trong"
+        },
+        {
+          "kind": "text",
+          "text": "phút. Vui lòng chuyển đúng số tiền và nội dung hiển thị tại chi tiết đơn. SePay gửi kết quả để hệ thống đối soát; thao tác phía trình duyệt không thể tự xác nhận đã thanh toán. Hết hạn hoặc hủy đơn sẽ giải phóng hàng được giữ."
+        },
+        {
+          "kind": "text",
+          "text": "Không chuyển tiền cho đơn đã hủy hoặc hết hạn. Nếu đã chuyển nhưng trạng thái chưa cập nhật, không chuyển lần nữa; hãy cung cấp mã đơn, thời gian và mã giao dịch cho quản trị viên để đối soát."
+        },
+        {
+          "kind": "text",
+          "text": "Giao sản phẩm số"
+        },
+        {
+          "kind": "text",
+          "text": "Sản phẩm giao tự động được bàn giao vào chi tiết đơn sau khi xác nhận đủ tiền. Sản phẩm giao thủ công được nhân viên xử lý sau thanh toán; khách theo dõi trạng thái trong đơn. Website không giao hàng vật lý đối với danh mục sản phẩm số này. Dịch vụ đặt hộ Shopee hiện chưa mở nhận đơn mới; trang đặt hộ chỉ hỗ trợ theo dõi các yêu cầu đã tồn tại."
+        },
+        {
+          "kind": "text",
+          "text": "Nội dung đã bàn giao chỉ dành cho tài khoản mua hàng. Khách cần giữ bí mật, đọc hướng dẫn kèm sản phẩm và không chia sẻ mã kích hoạt hoặc thông tin truy cập công khai."
+        },
+        {
+          "kind": "text",
+          "text": "Thuê bao và gia hạn"
+        },
+        {
+          "kind": "text",
+          "text": "Thời hạn bắt đầu khi sản phẩm được bàn giao và được hiển thị trong mục Thuê bao. Website không tự động trừ tiền: gia hạn tạo một đơn mới, chỉ kéo dài kỳ hạn sau khi xác nhận thanh toán và không bàn giao lại nội dung bí mật. Hủy gia hạn không rút ngắn thời hạn đã mua; khách tiếp tục sử dụng đến ngày kết thúc hiển thị. Thao tác này không tự động hoàn tiền hoặc tạo lệnh chuyển tiền. Website quản lý kỳ hạn và thông tin bàn giao; khi chưa có kết nối với nhà cung cấp, việc thay đổi tài khoản bên ngoài được xử lý qua hỗ trợ, không tự động thu hồi quyền truy cập."
+        },
+        {
+          "kind": "text",
+          "text": "Bảo hành"
+        },
+        {
+          "kind": "text",
+          "text": "Thời hạn bảo hành của từng mục được ghi tại sản phẩm và đơn hàng, tính từ thời điểm bàn giao. Khi có lỗi trong thời hạn, gửi yêu cầu tại chi tiết đơn, mô tả vấn đề và thời điểm xảy ra. Quản trị viên kiểm tra, phản hồi lý do và có thể thay thế bằng sản phẩm phù hợp. Không gửi mật khẩu ngân hàng hoặc mã OTP trong yêu cầu."
+        },
+        {
+          "kind": "text",
+          "text": "Đề nghị hoàn tiền"
+        },
+        {
+          "kind": "text",
+          "text": "Khách có thể đề nghị hoàn tiền khi đã thanh toán nhưng chưa được giao, hoặc trong"
+        },
+        {
+          "kind": "text",
+          "text": "ngày kể từ khi bàn giao. Hệ thống kiểm tra điều kiện, lịch sử thanh toán và trạng thái hỗ trợ trước khi tiếp nhận; yêu cầu không đồng nghĩa được tự động chấp thuận. Đề nghị phải nêu vấn đề cụ thể để quản trị viên xem xét, và không được vượt số tiền đã trả cho mục hàng."
+        },
+        {
+          "kind": "text",
+          "text": "Kết quả duyệt, số tiền đã duyệt và số tiền thực hoàn được hiển thị riêng. Khoản hoàn được thực hiện qua kênh bên ngoài sau khi thống nhất thông tin nhận tiền; hệ thống chỉ ghi nhận giao dịch hoàn có mã tham chiếu. Không yêu cầu khách cung cấp mật khẩu hoặc OTP ngân hàng để nhận hoàn tiền. Khi khoản hoàn thực tế được ghi nhận, kể cả hoàn một phần, quyền xem nội dung mục hàng trên website bị thu hồi. Với thuê bao có nhiều kỳ đã thanh toán, cần ghi nhận hoàn đủ kỳ mới nhất trước, sau đó lần lượt các kỳ cũ hơn và cuối cùng là kỳ mua ban đầu. Khi khoản hoàn đã được duyệt nhưng chưa hoàn tất số tiền được duyệt, thuê bao tạm dừng tạo đơn gia hạn mới, kể cả khi đã hoàn được một phần. Các đơn gia hạn còn chờ thanh toán sẽ bị hủy ngay khi khoản hoàn được duyệt."
+        },
+        {
+          "kind": "text",
+          "text": "Hỗ trợ và dữ liệu cá nhân"
+        },
+        {
+          "kind": "text",
+          "text": "Gửi yêu cầu bảo hành hoặc hoàn tiền trong chi tiết đơn để liên kết đúng giao dịch. Với trường hợp không đăng nhập được hoặc chuyển tiền sai, dùng thông tin liên hệ của đơn vị quản lý tại"
+        },
+        {
+          "kind": "text",
+          "text": "chính sách quyền riêng tư"
+        },
+        {
+          "kind": "text",
+          "text": ". Dữ liệu được dùng để xử lý đơn, bàn giao, hỗ trợ và đối soát theo chính sách đó."
+        },
+        {
+          "kind": "text",
+          "text": "Hỗ trợ dịch vụ đặt hộ và tài khoản cũ"
+        },
+        {
+          "kind": "text",
+          "text": "Quy trình tiếp nhận phiên bản"
+        },
+        {
+          "kind": "text",
+          "text": ". Chủ tài khoản đăng nhập có thể gửi đề nghị xem xét đối với yêu cầu đã liên kết và đã xác nhận thu phí dịch vụ. Chỉ tiếp nhận hồ sơ bảo hành đặt hộ khi yêu cầu đã hoàn tất và có lựa chọn bảo hành được ghi trong đơn. Thời hạn, phạm vi quyền lợi và điều kiện thương mại chưa được đơn vị vận hành xác minh; việc tiếp nhận không đồng nghĩa đã chấp thuận bảo hành hoặc hoàn phí. Các chào bán chưa xác minh tiếp tục đóng."
+        },
+        {
+          "kind": "text",
+          "text": "Hạn mức hoàn trên website là phần phí dịch vụ đã thu còn lại; không bao gồm giá món hàng Shopee, mệnh giá voucher hoặc khoản tiền không được ghi nhận tại đây. Yêu cầu chưa bàn giao chỉ được duyệt hoàn toàn bộ phần phí; yêu cầu đã hoàn tất có thể được xem xét hoàn một phần. Mỗi yêu cầu chỉ có một hồ sơ đang xử lý. Kết quả duyệt và khoản hoàn đã thực hiện được hiển thị riêng; website chỉ lưu sổ đối soát của giao dịch bên ngoài, không tự chuyển tiền."
+        },
+        {
+          "kind": "text",
+          "text": "Khi đã duyệt hoàn phí, website chặn bàn giao hoặc gửi hàng mới. Khi ghi nhận khoản hoàn thực tế, quyền xem thông tin tài khoản đã giao trên website bị thu hồi; thao tác này không tự đổi mật khẩu hoặc thu hồi tài khoản của nhà cung cấp bên ngoài. Với kiện hàng đã gửi, nhân viên vẫn ghi nhận sự kiện đã giao hoặc hoàn về theo thực tế; hoàn phí không tự hoàn kho voucher. Không gửi mật khẩu ngân hàng hoặc OTP trong nội dung hỗ trợ."
+        },
+        {
+          "kind": "aria-label",
+          "text": "Bản chính sách chờ phê duyệt"
+        }
+      ],
+      "authoredCount": 2
+    },
+    {
+      "path": "/dang-ky",
+      "status": 200,
+      "finalPath": "/dang-ky",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "aria-label",
+          "text": "Thành viên mới"
+        },
+        {
+          "kind": "placeholder",
+          "text": "Nguyễn Văn An"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/dang-nhap",
+      "status": 200,
+      "finalPath": "/dang-nhap",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "aria-label",
+          "text": "Chào mừng trở lại"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/dat-ho",
+      "status": 200,
+      "finalPath": "/dat-ho",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Phí áp dụng theo mã voucher được chọn và hiển thị trước khi gửi đơn."
+        }
+      ],
+      "authoredCount": 7
+    },
+    {
+      "path": "/don-hang",
+      "status": 200,
+      "finalPath": "/don-hang",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [],
+      "authoredCount": 8
+    },
+    {
+      "path": "/gio-hang",
+      "status": 200,
+      "finalPath": "/gio-hang",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [],
+      "authoredCount": 16
+    },
+    {
+      "path": "/gioi-thieu",
+      "status": 200,
+      "finalPath": "/gioi-thieu",
+      "locale": "en",
+      "title": "Giới thiệu bạn bè & hoàn tiền | ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [],
+      "authoredCount": 2
+    },
+    {
+      "path": "/ho-tro",
+      "status": 200,
+      "finalPath": "/ho-tro",
+      "locale": "en",
+      "title": "Yêu cầu hỗ trợ | ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [],
+      "authoredCount": 3
+    },
+    {
+      "path": "/khach-hang",
+      "status": 200,
+      "finalPath": "/khach-hang",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [],
+      "authoredCount": 9
+    },
+    {
+      "path": "/noi-dung",
+      "status": 200,
+      "finalPath": "/noi-dung",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Thông tin & hướng dẫn"
+        },
+        {
+          "kind": "text",
+          "text": "Thông tin & hướng dẫn"
+        },
+        {
+          "kind": "text",
+          "text": "Nội dung, hướng dẫn và cập nhật chính thức được ThienStore xuất bản."
+        },
+        {
+          "kind": "text",
+          "text": "Tất cả"
+        },
+        {
+          "kind": "text",
+          "text": "Giới thiệu & hướng dẫn"
+        },
+        {
+          "kind": "text",
+          "text": "Câu hỏi thường gặp"
+        },
+        {
+          "kind": "text",
+          "text": "Thông báo"
+        },
+        {
+          "kind": "text",
+          "text": "Chính sách bổ sung"
+        },
+        {
+          "kind": "text",
+          "text": "Giới thiệu & hướng dẫn"
+        },
+        {
+          "kind": "text",
+          "text": "Cập nhật"
+        },
+        {
+          "kind": "text",
+          "text": "Đọc nội dung"
+        },
+        {
+          "kind": "aria-label",
+          "text": "Lọc nội dung"
+        }
+      ],
+      "authoredCount": 2
+    },
+    {
+      "path": "/quen-mat-khau",
+      "status": 200,
+      "finalPath": "/quen-mat-khau",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "aria-label",
+          "text": "Khôi phục tài khoản"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/quyen-rieng-tu",
+      "status": 200,
+      "finalPath": "/quyen-rieng-tu",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "← Về trang chủ"
+        },
+        {
+          "kind": "text",
+          "text": "DỮ LIỆU CỦA BẠN"
+        },
+        {
+          "kind": "text",
+          "text": "Chính sách quyền riêng tư"
+        },
+        {
+          "kind": "text",
+          "text": "Phiên bản"
+        },
+        {
+          "kind": "text",
+          "text": ". Chính sách này giải thích dữ liệu nào được dùng khi bạn gửi yêu cầu, mua sản phẩm số, sử dụng thuê bao hoặc tạo tài khoản."
+        },
+        {
+          "kind": "text",
+          "text": "Thông tin được thu thập"
+        },
+        {
+          "kind": "text",
+          "text": "Họ tên, số điện thoại, địa chỉ nhận hàng (với yêu cầu đặt hộ), link và chi tiết sản phẩm, voucher, lựa chọn bảo hành, ghi chú, mã yêu cầu, trạng thái và phí dịch vụ."
+        },
+        {
+          "kind": "text",
+          "text": "Nếu tạo tài khoản khách: họ tên, email đã xác minh bằng mã OTP, mật khẩu được băm để đăng nhập. Tài khoản cũ có thể dùng số điện thoại. Website không lưu mật khẩu đăng nhập khách ở dạng đọc được."
+        },
+        {
+          "kind": "text",
+          "text": "Nếu website cấp tài khoản Shopee: email và mật khẩu tài khoản được mã hóa trong cơ sở dữ liệu để giao lại cho đúng yêu cầu."
+        },
+        {
+          "kind": "text",
+          "text": "Với cửa hàng số: giỏ hàng, sản phẩm và giá tại thời điểm mua, phiên bản chính sách đã đồng ý, thông tin thanh toán đối soát, nội dung bàn giao được mã hóa, thời hạn thuê bao, yêu cầu bảo hành, quyết định hỗ trợ và sổ ghi nhận hoàn tiền."
+        },
+        {
+          "kind": "text",
+          "text": "Phiên đăng nhập được giữ bằng cookie bảo mật cần thiết. IP dùng cho giới hạn tần suất được băm trong bộ nhớ tiến trình, không ghi vào hồ sơ yêu cầu."
+        },
+        {
+          "kind": "text",
+          "text": "Mục đích sử dụng"
+        },
+        {
+          "kind": "text",
+          "text": "Dữ liệu được dùng để nhận và xử lý yêu cầu, liên hệ khi cần xác nhận, thực hiện việc đặt hàng hoặc cấp tài khoản, đối chiếu tiền công, bảo hành và hiển thị lịch sử cho khách đã đăng nhập."
+        },
+        {
+          "kind": "text",
+          "text": "Chia sẻ với dịch vụ khác"
+        },
+        {
+          "kind": "text",
+          "text": "Khi thực hiện yêu cầu, thông tin cần thiết về sản phẩm và giao hàng có thể được dùng trên Shopee để đặt hàng. Mã OTP được gửi tới email qua máy chủ SMTP do quản trị viên cấu hình. Dịch vụ tạo QR và SePay xử lý thông tin nhận tiền, số tiền, mã chuyển khoản và kết quả đối soát thanh toán; đường dẫn QR không chứa tên hay số điện thoại khách. Nhà cung cấp hosting lưu trữ cơ sở dữ liệu và truyền tải dữ liệu để website hoạt động. Website không bán dữ liệu cá nhân."
+        },
+        {
+          "kind": "text",
+          "text": "Lưu trữ và bảo vệ"
+        },
+        {
+          "kind": "text",
+          "text": "Yêu cầu và lịch sử được lưu trong cơ sở dữ liệu của website khi cần xử lý dịch vụ, hỗ trợ, bảo hành và đối soát. Mật khẩu khách được băm; nội dung sản phẩm số và tài khoản được bàn giao được mã hóa. Dữ liệu quản trị chỉ dành cho admin đã đăng nhập. Website chưa tự xóa dữ liệu theo lịch; admin tiếp nhận yêu cầu đã xác minh và xóa hoặc ẩn danh dữ liệu khi đủ điều kiện."
+        },
+        {
+          "kind": "text",
+          "text": "Yêu cầu xóa có thể cần chờ đến khi không còn đơn đang xử lý, thuê bao đang hoạt động, bảo hành hoặc khoản hoàn chưa giải quyết. Khi xóa được thực hiện, dữ liệu nhận dạng và nội dung bàn giao thuộc phạm vi xóa được loại bỏ hoặc ẩn danh; sổ giao dịch tài chính đã hoàn tất và dấu vết đối soát có thể được giữ ở dạng không liên kết tài khoản để phục vụ kiểm tra. Website không khôi phục được nội dung bí mật đã bị xóa."
+        },
+        {
+          "kind": "text",
+          "text": "Quyền của bạn"
+        },
+        {
+          "kind": "text",
+          "text": "Bạn có thể yêu cầu xem, sửa hoặc xóa dữ liệu liên quan đến mình, rút lại sự đồng ý cho việc xử lý tiếp theo, hoặc hỏi về cách dữ liệu được sử dụng. Hãy giữ mã yêu cầu và số điện thoại đã gửi để xác minh. Website không liên kết chính thức với Shopee."
+        },
+        {
+          "kind": "text",
+          "text": "Liên hệ"
+        },
+        {
+          "kind": "text",
+          "text": "Bạn cũng có thể liên hệ qua biểu mẫu quyền riêng tư trên trang này."
+        },
+        {
+          "kind": "text",
+          "text": "Nếu chưa đăng nhập, hãy cung cấp mã yêu cầu và số điện thoại trùng với yêu cầu đã gửi."
+        },
+        {
+          "kind": "text",
+          "text": "Gửi yêu cầu về dữ liệu"
+        },
+        {
+          "kind": "text",
+          "text": "Loại yêu cầu"
+        },
+        {
+          "kind": "text",
+          "text": "Đang gửi với tài khoản"
+        },
+        {
+          "kind": "text",
+          "text": ". Yêu cầu xóa sẽ áp dụng cho toàn bộ tài khoản và lịch sử."
+        },
+        {
+          "kind": "text",
+          "text": "Thông tin bổ sung"
+        },
+        {
+          "kind": "text",
+          "text": "Gửi yêu cầu quyền dữ liệu"
+        },
+        {
+          "kind": "placeholder",
+          "text": "Mô tả điều bạn muốn xem, sửa hoặc xóa (không bắt buộc)"
+        }
+      ],
+      "authoredCount": 4
+    },
+    {
+      "path": "/san-pham",
+      "status": 200,
+      "finalPath": "/san-pham",
+      "locale": "en",
+      "title": "Mua tài khoản | ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [],
+      "authoredCount": 19
+    },
+    {
+      "path": "/tai-khoan-moi",
+      "status": 200,
+      "finalPath": "/tai-khoan-moi",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [],
+      "authoredCount": 5
+    },
+    {
+      "path": "/thong-bao",
+      "status": 200,
+      "finalPath": "/thong-bao",
+      "locale": "en",
+      "title": "Thông báo | ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Yêu cầu hỗ trợ được cập nhật"
+        },
+        {
+          "kind": "text",
+          "text": "Yêu cầu hỗ trợ đã được ghi nhận hoặc thay đổi trạng thái. Mở trung tâm hỗ trợ để xem chi tiết."
+        },
+        {
+          "kind": "text",
+          "text": "Yêu cầu hỗ trợ được cập nhật"
+        },
+        {
+          "kind": "text",
+          "text": "Yêu cầu hỗ trợ đã được ghi nhận hoặc thay đổi trạng thái. Mở trung tâm hỗ trợ để xem chi tiết."
+        },
+        {
+          "kind": "text",
+          "text": "Yêu cầu hỗ trợ được cập nhật"
+        },
+        {
+          "kind": "text",
+          "text": "Yêu cầu hỗ trợ đã được ghi nhận hoặc thay đổi trạng thái. Mở trung tâm hỗ trợ để xem chi tiết."
+        }
+      ],
+      "authoredCount": 10
+    },
+    {
+      "path": "/thong-tin-tai-khoan",
+      "status": 200,
+      "finalPath": "/thong-tin-tai-khoan",
+      "locale": "en",
+      "title": "Thông tin tài khoản | ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [],
+      "authoredCount": 2
+    },
+    {
+      "path": "/thue-bao",
+      "status": 200,
+      "finalPath": "/thue-bao",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [],
+      "authoredCount": 2
+    },
+    {
+      "path": "/admin",
+      "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3000/admin\", waiting until \"networkidle\"\u001b[22m\n"
+    },
+    {
+      "path": "/admin/access-denied",
+      "status": 200,
+      "finalPath": "/admin/access-denied",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/audit",
+      "status": 200,
+      "finalPath": "/admin/audit",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/backups",
+      "status": 200,
+      "finalPath": "/admin/backups",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/commerce",
+      "status": 200,
+      "finalPath": "/admin/products",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 15
+    },
+    {
+      "path": "/admin/content",
+      "status": 200,
+      "finalPath": "/admin/content",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/customers",
+      "status": 200,
+      "finalPath": "/admin/customers",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 6
+    },
+    {
+      "path": "/admin/inventory",
+      "status": 200,
+      "finalPath": "/admin/inventory",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 16
+    },
+    {
+      "path": "/admin/knowledge",
+      "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3000/admin/knowledge\", waiting until \"networkidle\"\u001b[22m\n"
+    },
+    {
+      "path": "/admin/login",
+      "status": 200,
+      "finalPath": "/admin/login",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/notifications",
+      "status": 200,
+      "finalPath": "/admin/notifications",
+      "locale": "en",
+      "title": "Thông báo hệ thống | ThienStore Admin",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/orders",
+      "status": 200,
+      "finalPath": "/admin/orders",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 4
+    },
+    {
+      "path": "/admin/payments",
+      "status": 200,
+      "finalPath": "/admin/payments",
+      "locale": "en",
+      "title": "Thanh toán & đối soát | ThienStore Admin",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/privacy",
+      "status": 200,
+      "finalPath": "/admin/privacy",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/products",
+      "status": 200,
+      "finalPath": "/admin/products",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 15
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200,
+      "finalPath": "/admin/promotions",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 16
+    },
+    {
+      "path": "/admin/referrals",
+      "status": 200,
+      "finalPath": "/admin/referrals",
+      "locale": "en",
+      "title": "Hoa hồng giới thiệu | ThienStore Admin",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/reports",
+      "status": 200,
+      "finalPath": "/admin/reports",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/requests",
+      "status": 200,
+      "finalPath": "/admin/requests",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/settings",
+      "status": 200,
+      "finalPath": "/admin/settings",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/shipping",
+      "status": 200,
+      "finalPath": "/admin/shipping",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/shopee-orders",
+      "status": 200,
+      "finalPath": "/admin/shopee-orders",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "status": 200,
+      "finalPath": "/admin/shopee-vouchers",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/staff",
+      "status": 200,
+      "finalPath": "/admin/staff",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        },
+        {
+          "kind": "text",
+          "text": "Xem nhật ký hoạt động"
+        },
+        {
+          "kind": "text",
+          "text": "Quản lý kho tài khoản và voucher"
+        },
+        {
+          "kind": "text",
+          "text": "Quản lý sản phẩm và kho số"
+        },
+        {
+          "kind": "text",
+          "text": "Xử lý đơn sản phẩm số"
+        },
+        {
+          "kind": "text",
+          "text": "Xem tài khoản khách hàng"
+        },
+        {
+          "kind": "text",
+          "text": "Sửa hồ sơ và khóa tài khoản khách hàng"
+        },
+        {
+          "kind": "text",
+          "text": "Xử lý yêu cầu quyền dữ liệu"
+        },
+        {
+          "kind": "text",
+          "text": "Quản lý chính sách và số dư giới thiệu"
+        },
+        {
+          "kind": "text",
+          "text": "Xem thông báo hệ thống"
+        },
+        {
+          "kind": "text",
+          "text": "Quản lý thông báo hệ thống"
+        },
+        {
+          "kind": "text",
+          "text": "Cập nhật thông tin công khai"
+        }
+      ],
+      "authoredCount": 16
+    },
+    {
+      "path": "/admin/subscriptions",
+      "status": 200,
+      "finalPath": "/admin/subscriptions",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/admin/support",
+      "status": 200,
+      "finalPath": "/admin/support",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 8
+    },
+    {
+      "path": "/admin/warranties",
+      "status": 200,
+      "finalPath": "/admin/warranties",
+      "locale": "en",
+      "title": "Bảo hành & hoàn tiền | ThienStore Admin",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [
+        {
+          "kind": "text",
+          "text": "Quản trị viên gốc"
+        }
+      ],
+      "authoredCount": 0
+    },
+    {
+      "path": "/san-pham/goi-hoc-tap-qa",
+      "status": 200,
+      "finalPath": "/san-pham/goi-hoc-tap-qa",
+      "locale": "en",
+      "title": "ThienStore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "residual": [],
+      "authoredCount": 10
+    }
+  ],
+  "pageErrors": [],
+  "screenshotsTaken": false
+}

@@ -1,0 +1,154 @@
+{
+  "checkedAt": "2026-11-20T13:31:09.327Z",
+  "base": "http://127.0.0.1:3000",
+  "checks": [
+    {
+      "name": "normal preview product delete uses viewport popup; cancel restores focus and scroll without data changes",
+      "status": "PASS"
+    },
+    {
+      "name": "normal preview category delete opens modal and Escape cancels",
+      "status": "PASS"
+    },
+    {
+      "name": "normal dev preview serves updated product, category and voucher components in both themes at mobile/tablet/desktop",
+      "status": "PASS"
+    },
+    {
+      "name": "actual request lists share service data; Shopee prefilters orders and all-requests includes account requests",
+      "status": "PASS"
+    }
+  ],
+  "layouts": [
+    {
+      "path": "/admin/products",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "theme": "dark"
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "theme": "dark"
+    },
+    {
+      "path": "/san-pham/goi-hoc-tap-qa",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "theme": "dark"
+    },
+    {
+      "path": "/admin/products",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "theme": "dark"
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "theme": "dark"
+    },
+    {
+      "path": "/san-pham/goi-hoc-tap-qa",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "theme": "dark"
+    },
+    {
+      "path": "/admin/products",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "theme": "dark"
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "theme": "dark"
+    },
+    {
+      "path": "/san-pham/goi-hoc-tap-qa",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "theme": "dark"
+    },
+    {
+      "path": "/admin/products",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "theme": "light"
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "theme": "light"
+    },
+    {
+      "path": "/san-pham/goi-hoc-tap-qa",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "theme": "light"
+    },
+    {
+      "path": "/admin/products",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "theme": "light"
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "theme": "light"
+    },
+    {
+      "path": "/san-pham/goi-hoc-tap-qa",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "theme": "light"
+    },
+    {
+      "path": "/admin/products",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "theme": "light"
+    },
+    {
+      "path": "/admin/shopee-vouchers",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "theme": "light"
+    },
+    {
+      "path": "/san-pham/goi-hoc-tap-qa",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "theme": "light"
+    }
+  ],
+  "pageErrors": [],
+  "screenshotsTaken": false,
+  "dataMutations": false,
+  "status": "PASS"
+}

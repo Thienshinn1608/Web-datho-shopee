@@ -1,0 +1,634 @@
+{
+  "date": "2026-11-20",
+  "scope": "Center related-product grid in the shared product detail component",
+  "preview": "http://localhost:3000",
+  "sourceFiles": [
+    "app/_components/commerce/ProductDetail.tsx",
+    "app/_components/commerce/ProductDetail.module.css"
+  ],
+  "changes": [
+    "Grid columns use the rendered item count capped by responsive container capacity.",
+    "Center capped tracks and the grid container without enlarging product cards.",
+    "Keep all other product detail spacing, media sizing, purchase logic and site chrome intact."
+  ],
+  "coverage": {
+    "routes": [
+      "/san-pham/98b72e1c-ba28-492d-9876-6ac2ac3247f9",
+      "/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+      "/san-pham/c3466d45-2452-4c85-a59e-25d3fb4d88cb",
+      "/san-pham/41dd668d-bbe6-4665-827b-8f428fd136d3"
+    ],
+    "viewports": [
+      320,
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "geometryCases": 48,
+    "allGroupsCentered": true,
+    "noCardPriceOrPageOverflow": true,
+    "noGalleryOrRelatedBottomPadding": true,
+    "mainImageMatchesPriorBaseline": true
+  },
+  "measurements": [
+    {
+      "theme": "dark",
+      "width": 320,
+      "cards": [
+        {
+          "width": 273,
+          "height": 122
+        },
+        {
+          "width": 273,
+          "height": 122
+        },
+        {
+          "width": 273,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "273px",
+      "thumbs": [
+        {
+          "width": 131.5,
+          "height": 95.21875
+        },
+        {
+          "width": 131.5,
+          "height": 95.21875
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 273,
+        "height": 215
+      },
+      "contentGaps": {
+        "topToInformation": 20,
+        "informationToHelp": 15,
+        "helpToRelated": 23
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "cards": [
+        {
+          "width": 343,
+          "height": 122
+        },
+        {
+          "width": 343,
+          "height": 122
+        },
+        {
+          "width": 343,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "343px",
+      "thumbs": [
+        {
+          "width": 145,
+          "height": 105
+        },
+        {
+          "width": 145,
+          "height": 105
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 343,
+        "height": 236.546875
+      },
+      "contentGaps": {
+        "topToInformation": 20,
+        "informationToHelp": 15,
+        "helpToRelated": 23
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "cards": [
+        {
+          "width": 352.5,
+          "height": 122
+        },
+        {
+          "width": 352.5,
+          "height": 122
+        },
+        {
+          "width": 352.5,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "352.5px 352.5px",
+      "thumbs": [
+        {
+          "width": 145,
+          "height": 105
+        },
+        {
+          "width": 145,
+          "height": 105
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 332.015625,
+        "height": 280
+      },
+      "contentGaps": {
+        "topToInformation": 32,
+        "informationToHelp": 18,
+        "helpToRelated": 23
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "cards": [
+        {
+          "width": 356.03125,
+          "height": 122
+        },
+        {
+          "width": 356.03125,
+          "height": 122
+        },
+        {
+          "width": 356.03125,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "356.031px 356.031px",
+      "thumbs": [
+        {
+          "width": 145,
+          "height": 105
+        },
+        {
+          "width": 145,
+          "height": 105
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 335.375,
+        "height": 280
+      },
+      "contentGaps": {
+        "topToInformation": 32,
+        "informationToHelp": 18,
+        "helpToRelated": 23
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "cards": [
+        {
+          "width": 360,
+          "height": 122
+        },
+        {
+          "width": 360,
+          "height": 122
+        },
+        {
+          "width": 360,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "360px 360px 360px",
+      "thumbs": [
+        {
+          "width": 145,
+          "height": 105
+        },
+        {
+          "width": 145,
+          "height": 105
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 355.328125,
+        "height": 280
+      },
+      "contentGaps": {
+        "topToInformation": 32,
+        "informationToHelp": 18,
+        "helpToRelated": 23
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "cards": [
+        {
+          "width": 360,
+          "height": 122
+        },
+        {
+          "width": 360,
+          "height": 122
+        },
+        {
+          "width": 360,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "360px 360px 360px",
+      "thumbs": [
+        {
+          "width": 145,
+          "height": 105
+        },
+        {
+          "width": 145,
+          "height": 105
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 508.265625,
+        "height": 350.515625
+      },
+      "contentGaps": {
+        "topToInformation": 32,
+        "informationToHelp": 18,
+        "helpToRelated": 23
+      }
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "cards": [
+        {
+          "width": 273,
+          "height": 122
+        },
+        {
+          "width": 273,
+          "height": 122
+        },
+        {
+          "width": 273,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "273px",
+      "thumbs": [
+        {
+          "width": 131.5,
+          "height": 95.21875
+        },
+        {
+          "width": 131.5,
+          "height": 95.21875
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 273,
+        "height": 215
+      },
+      "contentGaps": {
+        "topToInformation": 20,
+        "informationToHelp": 15,
+        "helpToRelated": 23
+      }
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "cards": [
+        {
+          "width": 343,
+          "height": 122
+        },
+        {
+          "width": 343,
+          "height": 122
+        },
+        {
+          "width": 343,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "343px",
+      "thumbs": [
+        {
+          "width": 145,
+          "height": 105
+        },
+        {
+          "width": 145,
+          "height": 105
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 343,
+        "height": 236.546875
+      },
+      "contentGaps": {
+        "topToInformation": 20,
+        "informationToHelp": 15,
+        "helpToRelated": 23
+      }
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "cards": [
+        {
+          "width": 352.5,
+          "height": 122
+        },
+        {
+          "width": 352.5,
+          "height": 122
+        },
+        {
+          "width": 352.5,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "352.5px 352.5px",
+      "thumbs": [
+        {
+          "width": 145,
+          "height": 105
+        },
+        {
+          "width": 145,
+          "height": 105
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 332.015625,
+        "height": 280
+      },
+      "contentGaps": {
+        "topToInformation": 32,
+        "informationToHelp": 18,
+        "helpToRelated": 23
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "cards": [
+        {
+          "width": 344.03125,
+          "height": 122
+        },
+        {
+          "width": 344.03125,
+          "height": 122
+        },
+        {
+          "width": 344.03125,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "344.031px 344.031px",
+      "thumbs": [
+        {
+          "width": 145,
+          "height": 105
+        },
+        {
+          "width": 145,
+          "height": 105
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 323.96875,
+        "height": 280
+      },
+      "contentGaps": {
+        "topToInformation": 32,
+        "informationToHelp": 18,
+        "helpToRelated": 23
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "cards": [
+        {
+          "width": 357.65625,
+          "height": 122
+        },
+        {
+          "width": 357.671875,
+          "height": 122
+        },
+        {
+          "width": 357.671875,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "357.656px 357.672px 357.672px",
+      "thumbs": [
+        {
+          "width": 145,
+          "height": 105
+        },
+        {
+          "width": 145,
+          "height": 105
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 347.453125,
+        "height": 280
+      },
+      "contentGaps": {
+        "topToInformation": 32,
+        "informationToHelp": 18,
+        "helpToRelated": 23
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "cards": [
+        {
+          "width": 360,
+          "height": 122
+        },
+        {
+          "width": 360,
+          "height": 122
+        },
+        {
+          "width": 360,
+          "height": 122
+        }
+      ],
+      "centerDelta": 0,
+      "gridColumns": "360px 360px 360px",
+      "thumbs": [
+        {
+          "width": 145,
+          "height": 105
+        },
+        {
+          "width": 145,
+          "height": 105
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "galleryBottomGap": 0,
+      "main": {
+        "width": 500.390625,
+        "height": 345.09375
+      },
+      "contentGaps": {
+        "topToInformation": 32,
+        "informationToHelp": 18,
+        "helpToRelated": 23
+      }
+    }
+  ],
+  "functionalChecks": {
+    "viewports": [
+      1440,
+      768,
+      390
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "variantPriceChecks": 24,
+    "variantPricesMatchApi": true,
+    "variantSelectionKeepsUrlScrollAndAvoidsNavigation": true,
+    "thumbnailActiveState": true,
+    "fourTabsAndKeyboardNavigation": true,
+    "relatedGridStationary": true,
+    "relatedLinks": [
+      {
+        "theme": "dark",
+        "width": 1440,
+        "expectedHref": "/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "reachedUrl": "http://localhost:3000/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "selected": "3 tháng\n80.000đ\nCòn hàng",
+        "ready": true,
+        "pass": true
+      },
+      {
+        "theme": "dark",
+        "width": 768,
+        "expectedHref": "/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "reachedUrl": "http://localhost:3000/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "selected": "3 tháng\n80.000đ\nCòn hàng",
+        "ready": true,
+        "pass": true
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "expectedHref": "/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "reachedUrl": "http://localhost:3000/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "selected": "3 tháng\n80.000đ\nCòn hàng",
+        "ready": true,
+        "pass": true
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "expectedHref": "/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "reachedUrl": "http://localhost:3000/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "selected": "3 tháng\n80.000đ\nCòn hàng",
+        "ready": true,
+        "pass": true
+      },
+      {
+        "theme": "light",
+        "width": 768,
+        "expectedHref": "/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "reachedUrl": "http://localhost:3000/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "selected": "3 tháng\n80.000đ\nCòn hàng",
+        "ready": true,
+        "pass": true
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "expectedHref": "/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "reachedUrl": "http://localhost:3000/san-pham/41421426-f5de-4751-8360-f424f37ee73b",
+        "selected": "3 tháng\n80.000đ\nCòn hàng",
+        "ready": true,
+        "pass": true
+      }
+    ],
+    "pageErrors": []
+  },
+  "validation": {
+    "typecheck": "PASS",
+    "scopedEslint": "PASS",
+    "focusedTests": {
+      "passed": 23,
+      "failed": 0
+    }
+  },
+  "limitations": [
+    "Available development catalogue contains four manual subscription products. Other product-specific branches remain untouched, but are not separately browser exercised with unavailable product types.",
+    "Original QA media availability was not revalidated in this change; previous 404 limitation remains open.",
+    "No checkout/cart writes, database mutations, production build or screenshots were performed.",
+    "Initial link probe checked UI visibility before the destination finished rendering; the separate readiness-awaited link checks supersede that probe."
+  ],
+  "pass": true
+}

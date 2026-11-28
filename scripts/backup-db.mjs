@@ -1,6 +1,6 @@
 import './load-local-env.mjs';
 import { join, resolve } from 'node:path';
-import { backupDatabase } from '../lib/sqlite-backup.ts';
+import { backupDatabase } from '../lib/storage/sqlite-backup.ts';
 
 const destination = process.argv[2];
 if (!destination) {

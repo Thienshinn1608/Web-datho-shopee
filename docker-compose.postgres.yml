@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: thienstore_dev
+      POSTGRES_USER: thienstore
+      POSTGRES_PASSWORD: "${POSTGRES_LOCAL_PASSWORD:?Set POSTGRES_LOCAL_PASSWORD for the local PostgreSQL service}"
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256"
+    ports:
+      - "127.0.0.1:${POSTGRES_LOCAL_PORT:-55433}:5432"
+    volumes:
+      - thienstore_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U thienstore -d thienstore_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    stop_grace_period: 30s
+
+volumes:
+  thienstore_postgres_data:

@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {createPostgresPool,migratePostgres,postgresIdentifier} from '../../lib/storage/postgres.ts';
+import {createPostgresPaymentStore} from '../../lib/storage/postgres-payments.ts';
+import {paymentFilter} from '../../lib/admin/payments.ts';
+test('payment journal filter validates bounded work and parameterizable search',()=>{
+ assert.equal(paymentFilter(new URLSearchParams()).pageSize,12);for(const q of ['page=0','pageSize=1000','kind=bogus','status=delivered','q='+('a'.repeat(101))])assert.throws(()=>paymentFilter(new URLSearchParams(q)));
+ assert.equal(paymentFilter(new URLSearchParams({q:"' OR 1=1 --"})).q,"' OR 1=1 --");
+});
+test('PostgreSQL payment journal preserves receipts after refunds and enforces domain scope',{skip:process.env.TEST_POSTGRES_URL?false:'Requires isolated PostgreSQL',timeout:90000},async t=>{
+ const url=new URL(process.env.TEST_POSTGRES_URL!);assert.ok(['localhost','127.0.0.1'].includes(url.hostname));assert.match(url.pathname,/test|fixture/);
+ const schema='thienstore_test_'+randomUUID().replaceAll('-','');const pool=createPostgresPool({DATABASE_URL:url.href,NODE_ENV:'test',POSTGRES_SCHEMA:schema,POSTGRES_POOL_MAX:'3'});
+ t.after(async()=>{try{await pool.query('DROP SCHEMA '+postgresIdentifier(schema)+' CASCADE');}finally{await pool.end();}});await migratePostgres(pool,{schema});
+ const store=createPostgresPaymentStore(pool);const user=randomUUID(),paid=randomUUID(),pending=randomUUID(),claim=randomUUID(),digital=randomUUID();
+ await pool.query("INSERT INTO users(id,name,email,password_hash) VALUES($1,'Synthetic Journal','journal@example.test','PRIVATE_HASH')",[user]);
+ const request="INSERT INTO requests(id,type,quantity,name,phone,email,address,voucher,status,payment_status,fee_amount,user_id) VALUES($1,'order',1,'Private recipient','0900000000','recipient@example.test','Private address','40',$2,$3,20000,$4)";
+ await pool.query(request,[paid,'completed','confirmed',user]);await pool.query(request,[pending,'new','pending',user]);
+ await pool.query("INSERT INTO payment_transaction_registry(transaction_id,domain,legacy_request_id) VALUES('journal-receipt','legacy',$1)",[paid]);
+ await pool.query("INSERT INTO sepay_transactions(transaction_id,request_id,amount,payload) VALUES('journal-receipt',$1,20000,$2)",[paid,JSON.stringify({secret:'PRIVATE_PAYLOAD'})]);
+ await pool.query("INSERT INTO legacy_support_claims(id,request_id,user_id,kind,status,reason,approved_amount,refunded_amount,version) VALUES($1,$2,$3,'refund','refunded','Private reason',20000,20000,1)",[claim,paid,user]);
+ await pool.query("INSERT INTO refund_reference_registry(reference,domain,legacy_claim_id) VALUES('journal-refund','legacy',$1)",[claim]);
+ await pool.query("INSERT INTO legacy_support_refunds(id,claim_id,request_id,reference,amount) VALUES($1,$2,$3,'journal-refund',20000)",[randomUUID(),claim,paid]);
+ await pool.query("INSERT INTO commerce_orders(id,user_id,total_amount,transfer_code,status,payment_status,idempotency_key,fingerprint,consent_version,expires_at) VALUES($1,$2,30000,'DATHO0123456789AB','refunded','refunded','journal-key','fingerprint','fixture',clock_timestamp()+interval '1 day')",[digital,user]);
+ await pool.query("INSERT INTO payment_transaction_registry(transaction_id,domain,commerce_order_id) VALUES('journal-digital','commerce',$1)",[digital]);
+ await pool.query("INSERT INTO commerce_payments(transaction_id,order_id,amount,payload) VALUES('journal-digital',$1,30000,'{}')",[digital]);
+ await t.test('real event amounts and states remain independent of current order state',async()=>{const page=await store.list(new URLSearchParams(),['legacy','commerce']);assert.equal(page.total,4);assert.deepEqual(page.summary,{received:50000,refunded:20000,pending:20000,count:4});assert.equal(page.items.find(row=>row.reference==='journal-digital')?.status,'confirmed');for(const secret of ['PRIVATE_HASH','PRIVATE_PAYLOAD','Private address','Private reason'])assert.ok(!JSON.stringify(page).includes(secret));});
+ await t.test('source permissions affect both rows and aggregates; zero scope reads nothing',async()=>{const legacy=await store.list(new URLSearchParams(),['legacy']);assert.equal(legacy.total,3);assert.ok(legacy.items.every(row=>row.source==='legacy'));assert.equal(legacy.summary.received,20000);assert.equal((await store.list(new URLSearchParams(),[])).total,0);});
+ await t.test('filters, pagination and hostile search do not mutate or leak unrelated rows',async()=>{const page=await store.list(new URLSearchParams('pageSize=1&page=99'),['legacy']);assert.equal(page.page,3);assert.equal(page.items.length,1);assert.equal((await store.list(new URLSearchParams('kind=refund'),['legacy'])).summary.refunded,20000);assert.equal((await store.list(new URLSearchParams({q:"' OR 1=1 --"}),['legacy','commerce'])).total,0);assert.equal((await pool.query('SELECT count(*) AS n FROM users')).rows[0].n,'1');});
+});

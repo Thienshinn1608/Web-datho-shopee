@@ -1,0 +1,157 @@
+/* Shared semantic palette. Feature styles consume tokens, rather than force a theme. */
+/* Rem-based type adds a modest 6.25% across User/Admin, respecting browser sizing. */
+html { font-size: 106.25%; }
+:root { --font-sans: var(--font-source-sans), 'Segoe UI', Arial, sans-serif; }
+
+:root, :root[data-theme='dark'] {
+  color-scheme: dark;
+  /* Sampled from the approved Footer, shared by every Dark Mode shell. */
+  --bg: #0e0d0b;
+  --surface: #151412;
+  --surface-2: #1e1c19;
+  --surface-3: #282622;
+  --text: #f5f2ee;
+  --text-muted: #b8b1a8;
+  --border: #2c2a26;
+  --rim-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --accent: #ff950a;
+  --accent-strong: #bf4c1a;
+  --accent-hover: #a83b0b;
+  --on-accent: #24150c;
+  --on-accent-surface: #24150c;
+  --success: #5cd48e;
+  --danger: #f58272;
+  --hero-bg: var(--surface);
+  --header-bg: var(--bg);
+  --sidebar-bg: var(--bg);
+  --footer-bg: var(--bg);
+  --input-bg: var(--surface-2);
+  --shadow: 0 20px 48px -16px rgba(0, 0, 0, 0.65);
+  --ink: var(--text);
+  --muted: var(--text-muted);
+  --orange: var(--accent);
+  --cream: var(--bg);
+  --line: var(--border);
+  --green: var(--success);
+  --ts-bg: var(--bg);
+  --ts-surface: var(--surface);
+  --ts-surface-2: var(--surface-2);
+  --ts-text: var(--text);
+  --ts-muted: var(--text-muted);
+  --ts-line: var(--border);
+  --ts-orange: var(--accent);
+  --ts-orange-light: #ffac72;
+  --ts-green: var(--success);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f7f8;
+  --surface: #fff;
+  --surface-2: #eeeef0;
+  --surface-3: #e4e4e7;
+  --text: #242326;
+  --text-muted: #646168;
+  --border: #dedde1;
+  --rim-top: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --accent: #b9481b;
+  --accent-strong: #bf4814;
+  --accent-hover: #a83b0b;
+  --on-accent: #fff;
+  --on-accent-surface: #fff;
+  --success: #416f43;
+  --danger: #ac311c;
+  --hero-bg: #f4f4f5;
+  --header-bg: #fff;
+  --shadow: 0 16px 38px #4a2b171a;
+  --ts-orange-light: #a53e13;
+}
+
+html { background: var(--bg); scrollbar-color: var(--border) var(--bg); }
+:root[data-theme] body { background: var(--bg); color: var(--text); }
+body, button, input, select, textarea { font-family: var(--font-sans); }
+input, select, textarea { accent-color: var(--accent); }
+button:disabled { cursor: not-allowed; }
+::selection { color: var(--text); background: color-mix(in srgb, var(--accent) 35%, var(--surface)); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Header controls keep the same order in both themes and at every viewport. */
+html .thienstore-header { color: var(--text); background: var(--header-bg); border-color: var(--border); }
+.thienstore-header .site-header-inner { gap: clamp(10px, 1.4vw, 22px); }
+.thienstore-header .primary-nav { gap: clamp(0px, .35vw, 6px); font-size: 0.8125rem; font-weight: 600; }
+.thienstore-header .primary-nav a { padding-inline: 10px; }
+html .thienstore-header .primary-nav a { color: var(--text); }
+.thienstore-header .primary-nav a:hover { color: var(--accent); background: var(--surface-2); }
+.thienstore-header .primary-nav a.is-active { color: var(--text); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); background: color-mix(in srgb, var(--accent) 13%, var(--surface)); }
+.thienstore-header .header-search { flex-basis: 160px; height: 38px; max-width: 300px; min-width: 110px; border-color: var(--border); color: var(--text-muted); background: var(--surface-2); }
+.header-search input::placeholder { color: var(--text-muted); }
+.header-search .header-search-submit { min-width: 28px; min-height: 36px; }
+.thienstore-header .header-tools { gap: 3px; }
+.thienstore-header :is(.header-tool, .header-account > summary, .mobile-nav > summary) { width: 36px; height: 44px; color: var(--text); }
+.thienstore-header :is(.header-tool, .header-account > summary, .mobile-nav > summary):hover { background: var(--surface-2); }
+.thienstore-header .header-avatar { width: 32px; height: 32px; }
+.thienstore-header .header-account-menu, .thienstore-header .mobile-nav nav { border-color: var(--border); background: var(--surface); box-shadow: var(--shadow); }
+html .header-account-menu :is(a, .customer-logout) { color: var(--text); }
+.header-account-menu :is(a, .customer-logout):hover, .mobile-nav nav a:hover { color: var(--accent); background: var(--surface-2); }
+
+.language-switcher { display: inline-flex; position: relative; align-items: center; justify-content: center; flex: 0 0 auto; width: 76px; height: 44px; min-height: 44px; margin: 0; padding: 0; border-radius: 7px; color: var(--text); line-height: 1; vertical-align: middle; }
+.language-switcher-content { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 100%; font-size: 0.875rem; line-height: 1; font-weight: 700; pointer-events: none; }
+.language-switcher-content > svg { display: block; flex: 0 0 auto; width: 20px; height: 20px; }
+.language-switcher-content > .language-switcher-caret { width: 12px; height: 12px; }
+.language-switcher select { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: inherit; color: var(--text); background: var(--surface); font: inherit; opacity: 0; cursor: pointer; }
+.language-switcher:hover { background: var(--surface-2); }
+.language-switcher option { color: var(--text); background: var(--surface); }
+.language-switcher:focus-within { border-radius: 7px; outline: 2px solid var(--accent); outline-offset: 1px; }
+:root[data-theme] .theme-toggle { position: static; display: inline-grid; place-items: center; min-width: 40px; width: 40px; min-height: 44px; height: 44px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); box-shadow: none; }
+:root[data-theme] .theme-toggle:hover { transform: none; color: var(--accent); background: var(--surface-2); border-color: var(--accent); }
+html .theme-toggle-icon { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme] .header-tools .theme-toggle { border-color: transparent; border-radius: 50%; background: transparent; }
+
+/* Footer hierarchy mirrors the supplied storefront reference. */
+.site-footer.thienstore-footer { display: block; padding-top: 25px; border-color: var(--border); color: var(--text); background: linear-gradient(110deg, var(--bg), color-mix(in srgb, var(--surface) 30%, var(--bg))); }
+.thienstore-footer-inner { align-items: start; grid-template-columns: minmax(245px, 1.7fr) repeat(3, minmax(120px, .85fr)) minmax(100px, .65fr); gap: clamp(20px, 2.8vw, 40px); }
+html .site-footer .brand .brand-copy, html .site-footer .brand .brand-copy strong { color: var(--text); }
+.thienstore-footer-brand .brand-copy { font-size: 1.25rem; }
+.thienstore-footer-brand p, .thienstore-footer-connect p { color: var(--text-muted); font-size: 0.75rem; line-height: 1.65; }
+.thienstore-footer-brand .footer-independence-note { color: var(--text-muted); font-size: 0.6875rem; }
+.thienstore-footer-links h2 { color: var(--text); font-size: 0.8125rem; font-weight: 600; }
+.site-footer .thienstore-footer-links a { color: var(--text-muted); font-size: 0.75rem; }
+.site-footer .thienstore-footer-links a:hover { color: var(--accent); }
+.site-footer .thienstore-footer-links .footer-social-link { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+.thienstore-footer-bottom { margin-top: 20px; border-color: var(--border); color: var(--text-muted); font-size: 0.6875rem; }
+.thienstore-footer-bottom a:hover { color: var(--accent); }
+
+@media (max-width: 1200px) {
+  .thienstore-header .primary-nav { display: none; }
+  .thienstore-header .mobile-nav { display: block; }
+  .thienstore-header .header-search { max-width: 450px; }
+}
+@media (max-width: 1100px) {
+  .thienstore-footer-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 35px; }
+}
+@media (max-width: 620px) {
+  .thienstore-header .site-header-inner { column-gap: 4px; }
+  .thienstore-header .thienstore-brand { gap: 2px; font-size: 1.0625rem; }
+  .thienstore-header .brand-mark { width: 26px; height: 30px; }
+  .thienstore-header .header-tools { gap: 0; }
+  .thienstore-header :is(.header-tool, .header-account > summary, .mobile-nav > summary), :root[data-theme] .header-tools .theme-toggle { width: 32px; min-width: 32px; padding: 6px; }
+  .language-switcher { gap: 0; }
+  .language-switcher > svg { display: none; }
+  .language-switcher select { width: 40px; padding: 0; }
+  .thienstore-header .header-search { max-width: none; height: 42px; }
+  .thienstore-footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
+  .thienstore-footer-brand p { max-width: 420px; }
+  .site-footer .thienstore-footer-links a { font-size: 0.8125rem; }
+  .thienstore-footer-bottom { font-size: 0.75rem; }
+}
+@media (max-width: 360px) {
+  .thienstore-header { padding-inline: 10px; }
+  .thienstore-header .thienstore-brand { font-size: 0.9375rem; }
+  .thienstore-header .brand-mark { width: 22px; }
+  .thienstore-header :is(.header-tool, .header-account > summary, .mobile-nav > summary), :root[data-theme] .header-tools .theme-toggle { width: 29px; min-width: 29px; }
+  .language-switcher select { width: 36px; font-size: 0.6875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html .theme-toggle { transition: none; }
+}

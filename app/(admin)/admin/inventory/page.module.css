@@ -1,0 +1,6 @@
+.shopeeStock { min-width:0; margin-top:28px; padding:0 20px 20px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--text); }
+.shopeeStock summary { min-height:64px; padding-block:18px; font-size:17px; font-weight:650; line-height:1.6; cursor:pointer; }
+.shopeeStock summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.shopeeStock:not([open]) { padding-bottom:0; }
+.shopeeStock > p { margin:0 0 18px; color:var(--text-muted); font-size:15px; line-height:1.7; }
+@media(max-width:600px) { .shopeeStock { padding-inline:14px; }.shopeeStock summary { font-size:16px; } }

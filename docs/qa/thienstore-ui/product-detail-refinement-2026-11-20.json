@@ -1,0 +1,530 @@
+{
+  "date": "2026-11-20",
+  "scope": "Product detail gallery sizing and related carousel UI refinement",
+  "preview": "http://127.0.0.1:3000",
+  "status": "SCOPED_UI_VERIFIED",
+  "changedFiles": [
+    "app/_components/commerce/ProductDetail.tsx",
+    "app/_components/commerce/ProductDetail.module.css",
+    "app/_components/commerce/HomeProductStrip.tsx",
+    "app/_components/commerce/HomeProductStrip.module.css",
+    "lib/i18n/shopping.ts"
+  ],
+  "layout": {
+    "mainImageSizing": "UNCHANGED: aspect-ratio 1.45, desktop min-height 280px, mobile min-height 215px",
+    "thumbnails": {
+      "width": 95,
+      "height": 70,
+      "gap": 10,
+      "mainImageGap": 8,
+      "maxVisible": 2,
+      "source": "Existing product gallery only; no fabricated duplicate images"
+    },
+    "relatedCards": {
+      "desktopHeightBefore": 150,
+      "desktopHeightAfter": 126,
+      "desktopReductionPercent": 16,
+      "mobileHeightBefore": 144,
+      "mobileHeightAfter": 122,
+      "desktopImageBefore": 80,
+      "desktopImageAfter": 68,
+      "width": "Existing shared homepage carousel distribution",
+      "navigationArrows": 0,
+      "fontSizes": "Retained enlarged name, duration, and price styles"
+    }
+  },
+  "checks": {
+    "typecheck": {
+      "status": "PASS",
+      "command": "npm run typecheck"
+    },
+    "lint": {
+      "status": "PASS",
+      "command": "npx eslint app/_components/commerce/ProductDetail.tsx app/_components/commerce/HomeProductStrip.tsx lib/i18n/shopping.ts --max-warnings 0"
+    },
+    "focusedTests": {
+      "status": "PASS",
+      "passed": 23,
+      "failed": 0,
+      "command": "node --test --experimental-strip-types tests/commerce/product-purchase-ui.test.ts tests/commerce/product-media-variants-ui.test.ts tests/commerce/shopping-catalog-ui.test.ts tests/i18n/preferences.test.ts"
+    },
+    "responsive": {
+      "gallery": {
+        "thumbnailChanges": true,
+        "thumbnailRestores": true,
+        "arrowsSync": true,
+        "orangeSelectedBorder": true,
+        "noNavigation": true,
+        "fixtureImagesOnly": true,
+        "borderCheckedAfterTransitionMs": 220
+      },
+      "cases": [
+        {
+          "width": 320,
+          "theme": "dark",
+          "pass": true,
+          "main": {
+            "width": 273,
+            "height": 215,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "215px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 273,
+            "height": 122,
+            "imageWidth": 54,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "23.375px"
+          },
+          "columns": 1
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "pass": true,
+          "main": {
+            "width": 343,
+            "height": 236.5,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "215px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 343,
+            "height": 122,
+            "imageWidth": 60,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "23.375px"
+          },
+          "columns": 1
+        },
+        {
+          "width": 768,
+          "theme": "dark",
+          "pass": true,
+          "main": {
+            "width": 332,
+            "height": 280,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "280px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 721,
+            "height": 126,
+            "imageWidth": 68,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "25.5px"
+          },
+          "columns": 2
+        },
+        {
+          "width": 1024,
+          "theme": "dark",
+          "pass": true,
+          "main": {
+            "width": 415.2,
+            "height": 286.3,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "280px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 436,
+            "height": 126,
+            "imageWidth": 68,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "25.5px"
+          },
+          "columns": 2
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "pass": true,
+          "main": {
+            "width": 410.5,
+            "height": 283.1,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "280px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 636.5,
+            "height": 126,
+            "imageWidth": 68,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "25.5px"
+          },
+          "columns": 3
+        },
+        {
+          "width": 1920,
+          "theme": "dark",
+          "pass": true,
+          "main": {
+            "width": 563.4,
+            "height": 388.5,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "280px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 876.5,
+            "height": 126,
+            "imageWidth": 68,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "25.5px"
+          },
+          "columns": 3
+        },
+        {
+          "width": 320,
+          "theme": "light",
+          "pass": true,
+          "main": {
+            "width": 273,
+            "height": 215,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "215px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 273,
+            "height": 122,
+            "imageWidth": 54,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "23.375px"
+          },
+          "columns": 1
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "pass": true,
+          "main": {
+            "width": 343,
+            "height": 236.5,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "215px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 343,
+            "height": 122,
+            "imageWidth": 60,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "23.375px"
+          },
+          "columns": 1
+        },
+        {
+          "width": 768,
+          "theme": "light",
+          "pass": true,
+          "main": {
+            "width": 332,
+            "height": 280,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "280px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 721,
+            "height": 126,
+            "imageWidth": 68,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "25.5px"
+          },
+          "columns": 2
+        },
+        {
+          "width": 1024,
+          "theme": "light",
+          "pass": true,
+          "main": {
+            "width": 413.3,
+            "height": 285,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "280px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 434,
+            "height": 126,
+            "imageWidth": 68,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "25.5px"
+          },
+          "columns": 2
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "pass": true,
+          "main": {
+            "width": 409.1,
+            "height": 282.2,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "280px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 634.5,
+            "height": 126,
+            "imageWidth": 68,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "25.5px"
+          },
+          "columns": 3
+        },
+        {
+          "width": 1920,
+          "theme": "light",
+          "pass": true,
+          "main": {
+            "width": 562.1,
+            "height": 387.6,
+            "aspectRatio": "1.45 / 1",
+            "minHeight": "280px"
+          },
+          "thumbnails": [
+            {
+              "width": 95,
+              "height": 70
+            },
+            {
+              "width": 95,
+              "height": 70
+            }
+          ],
+          "gap": "10px",
+          "mainGap": 8,
+          "galleryBottomPadding": "0px",
+          "galleryBottomMargin": "0px",
+          "relatedButtons": 0,
+          "card": {
+            "width": 874.5,
+            "height": 126,
+            "imageWidth": 68,
+            "name": "19.125px",
+            "duration": "14.875px",
+            "price": "25.5px"
+          },
+          "columns": 3
+        }
+      ],
+      "errors": []
+    },
+    "motion": {
+      "activeBorder": {
+        "pass": true,
+        "actual": "rgb(255, 149, 10)",
+        "expected": "rgb(255, 149, 10)"
+      },
+      "desktopAutoplay": true,
+      "hoverPause": true,
+      "mouseDrag": {
+        "pass": true,
+        "delta": 160,
+        "noAccidentalNavigation": true
+      },
+      "linkWorks": true,
+      "touch": {
+        "nativeSwipe": true,
+        "delta": 260,
+        "autoplayPaused": true,
+        "noNavigation": true
+      },
+      "reducedMotion": {
+        "running": "false",
+        "display": "grid",
+        "overflow": false
+      },
+      "homepage": {
+        "autoplay": true,
+        "arrows": 0,
+        "pauseButtons": 0
+      },
+      "errors": []
+    },
+    "productionBuild": "NOT_RUN: existing user instruction",
+    "screenshots": "NOT_TAKEN: existing user instruction"
+  },
+  "limitations": [
+    "Two stored image URLs in the local QA product gallery return HTTP 404. Gallery interaction and responsive checks used image responses substituted only inside the isolated browser page; real uploaded-file retrieval is not accepted by these checks.",
+    "Validation uses the existing localhost development server; no production verification."
+  ],
+  "preserved": [
+    "Business logic, PostgreSQL data, price, stock, cart, checkout, main-image sizing, two right-hand information cards",
+    "Homepage carousel defaults; desktop drag behavior enabled only for related products"
+  ],
+  "dataChanges": "None in this refinement",
+  "goal": "Overall Master Goal remains incomplete; this evidence applies only to the scoped product detail work"
+}

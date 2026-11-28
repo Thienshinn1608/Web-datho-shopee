@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { DatabaseSync } from 'node:sqlite';
+process.env.PAYMENT_SANDBOX = 'true';
+import { createStore, EmailVerificationError } from '../../lib/storage/db.ts';
+import { privacyNoticeVersion } from '../../lib/privacy/privacy.ts';
+import { commerceTermsVersion } from '../../lib/commerce/policies.ts';
+process.env.SESSION_SECRET = 'commerce-privacy-fixture-with-at-least-32-characters';
+const consent = JSON.stringify({privacy:privacyNoticeVersion,terms:commerceTermsVersion});
+function fixture(kind: 'digital' | 'subscription' = 'digital') {
+  const db = new DatabaseSync(':memory:'); const store = createStore(db);
+  const user = store.createCustomer('Synthetic', '0900000000', 'hash');
+  const product = store.commerce.saveProduct({slug:'privacy-fixture',name:'Fixture',description:'',kind,fulfillment:'instant',price:10000,durationDays:kind==='subscription'?30:0,warrantyDays:7,active:true});
+  store.commerce.addInventory(product.id, ['private-fixture-payload']); store.commerce.setCartItem(user.id, product.id, 1);
+  const order = store.commerce.checkout(user.id,'privacy-checkout-idempotency',consent);
+  const privacy = store.createPrivacyRequest({type:'deletion',userId:user.id,phone:user.phone!,message:'Synthetic deletion'});
+  return {db,store,user,order,privacy};
+}
+test('privacy erasure refuses active commerce orders and support obligations', t => {
+  const {db,store,user,order,privacy}=fixture(); t.after(()=>db.close());
+  assert.throws(()=>store.updatePrivacyRequest(privacy.id,'completed','',true),/đang xử lý/);
+  assert.ok(store.getCustomer(user.id));
+  store.commerce.confirmPayment('privacy-tx',order.id,order.totalAmount,'{}');
+  const claim=store.commerce.createClaim(user.id,order.id,{itemId:order.items[0].id,kind:'warranty',reason:'Synthetic issue'});
+  assert.throws(()=>store.updatePrivacyRequest(privacy.id,'completed','',true),/đang xử lý/);
+  store.commerce.resolveClaim(claim.id,{action:'reject',note:'Resolved fixture'});
+  store.updatePrivacyRequest(privacy.id,'completed','',true);
+  assert.equal(store.getCustomer(user.id),null);
+  assert.equal(store.commerce.getOrder(order.id)!.userId,null);
+  assert.deepEqual(store.commerce.getOrder(order.id)!.items[0].deliveries,[]);
+  assert.equal(db.prepare('SELECT encrypted FROM commerce_inventory').get()!.encrypted,'');
+  assert.equal(db.prepare('SELECT reason FROM commerce_claims').get()!.reason,'');
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM commerce_deliveries').get()!.n,0);
+  assert.equal(db.prepare('SELECT amount FROM commerce_payments').get()!.amount,10000);
+  assert.equal(db.prepare('SELECT transactionId FROM payment_transaction_registry').get()!.transactionId,'privacy-tx');
+  assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+});
+test('privacy erasure waits for purchased subscription term to end', t => {
+  const {db,store,user,order,privacy}=fixture('subscription'); t.after(()=>db.close());
+  store.commerce.confirmPayment('privacy-sub-tx',order.id,order.totalAmount,'{}');
+  const sub=store.commerce.listSubscriptions(user.id)[0]; store.commerce.cancelSubscription(sub.id,user.id);
+  assert.throws(()=>store.updatePrivacyRequest(privacy.id,'completed','',true),/đang xử lý/);
+  db.prepare('UPDATE commerce_subscriptions SET endsAt=? WHERE id=?').run('2000-01-01',sub.id);
+  store.updatePrivacyRequest(privacy.id,'completed','',true);
+  assert.equal(store.getCustomer(user.id),null);
+  assert.equal(store.commerce.listSubscriptions()[0].userId,null);
+});
+test('privacy erasure purges sold legacy inventory secrets while retaining duplicate protection', t => {
+  const db=new DatabaseSync(':memory:'); t.after(()=>db.close()); const store=createStore(db);
+  const user=store.createCustomer('Synthetic','0900000000','hash');
+  const credential={email:'legacy-fixture@example.test',password:'synthetic-password'};
+  store.addAccountInventory('phone_only',[credential]);
+  const order=store.createRequest({type:'account',accountPlan:'phone_only',quantity:1,name:'',phone:'',email:'',address:'',note:'',productUrl:'',productDetails:'',voucher:'',warranty:false},user.id);
+  store.confirmSePayPayment('privacy-legacy-tx',order.id,order.feeAmount,'{}');
+  const privacy=store.createPrivacyRequest({type:'deletion',userId:user.id,phone:user.phone!,message:'Synthetic deletion'});
+  store.updatePrivacyRequest(privacy.id,'completed','',true);
+  const stored=db.prepare('SELECT encrypted,status,payloadDigest FROM account_inventory').get()!;
+  assert.equal(stored.encrypted,''); assert.equal(stored.status,'retired'); assert.match(String(stored.payloadDigest),/^[a-f0-9]{64}$/);
+  assert.equal(store.getDeliveredAccounts(order.id),null);
+  assert.throws(()=>store.addAccountInventory('phone_only',[credential]),/tồn tại/);
+  assert.equal(store.addAccountInventory('phone_only',[{email:'fresh@example.test',password:'different-synthetic-password'}]).find(p=>p.value==='phone_only')!.availableCount,1);
+});
+
+test('account erasure atomically purges its OTP material and blocks an old reset after email reuse', t => {
+  const db=new DatabaseSync(':memory:'); t.after(()=>db.close()); const store=createStore(db);
+  const email='synthetic-erasure-otp@example.test'; const registrationHash='a'.repeat(64); const resetHash='b'.repeat(64);
+  store.startEmailRegistration({email,name:'Synthetic',passwordHash:'original-password-hash',privacyConsentVersion:privacyNoticeVersion,otpHash:registrationHash});
+  const user=store.completeEmailRegistration(email,registrationHash);
+  store.startPasswordReset({email,otpHash:resetHash});
+  // A stale pre-existing registration is also personal auth material.
+  store.startEmailRegistration({email,name:'Stale synthetic',passwordHash:'stale-password-hash',privacyConsentVersion:privacyNoticeVersion,otpHash:'c'.repeat(64)});
+  const otherEmail='different-synthetic@example.test';
+  store.startPasswordReset({email:otherEmail,otpHash:'d'.repeat(64)});
+  store.startEmailRegistration({email:otherEmail,name:'Other',passwordHash:'other-hash',privacyConsentVersion:privacyNoticeVersion,otpHash:'e'.repeat(64)});
+  const privacy=store.createPrivacyRequest({type:'deletion',userId:user.id,phone:'',message:'Synthetic OTP erasure'});
+  db.exec("CREATE TRIGGER reject_user_erasure BEFORE DELETE ON users BEGIN SELECT RAISE(ABORT,'synthetic erasure rollback'); END");
+  assert.throws(()=>store.updatePrivacyRequest(privacy.id,'completed','',true),/synthetic erasure rollback/);
+  assert.ok(db.prepare('SELECT email FROM password_resets WHERE email=?').get(email));
+  assert.ok(db.prepare('SELECT email FROM pending_registrations WHERE email=?').get(email));
+  assert.ok(store.getCustomer(user.id));
+  db.exec('DROP TRIGGER reject_user_erasure');
+  store.updatePrivacyRequest(privacy.id,'completed','',true);
+  assert.equal(db.prepare('SELECT email FROM password_resets WHERE email=?').get(email),undefined);
+  assert.equal(db.prepare('SELECT email FROM pending_registrations WHERE email=?').get(email),undefined);
+  assert.ok(db.prepare('SELECT email FROM password_resets WHERE email=?').get(otherEmail));
+  assert.ok(db.prepare('SELECT email FROM pending_registrations WHERE email=?').get(otherEmail));
+  store.startEmailRegistration({email,name:'New synthetic owner',passwordHash:'new-password-hash',privacyConsentVersion:privacyNoticeVersion,otpHash:'f'.repeat(64)});
+  const recreated=store.completeEmailRegistration(email,'f'.repeat(64));
+  assert.throws(()=>store.completePasswordReset(email,resetHash,'forbidden-old-reset-password'),EmailVerificationError);
+  assert.equal(store.getCustomer(recreated.id)!.passwordHash,'new-password-hash');
+  assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+});

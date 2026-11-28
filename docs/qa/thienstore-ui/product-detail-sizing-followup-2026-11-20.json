@@ -1,0 +1,145 @@
+{
+  "date": "2026-11-20",
+  "scope": "CSS-only product detail sizing follow-up",
+  "sourceFile": "app/_components/commerce/ProductDetail.module.css",
+  "previewOrigin": "http://localhost:3000",
+  "status": "SCOPED_LAYOUT_PASS",
+  "supersedesSizing": "product-detail-refinement-2026-11-20.json",
+  "mainImage": "12/12 browser before/after cases match exactly; main image rules unchanged",
+  "thumbnails": "95x70px, 8px from main image, 10px between, no trailing gallery space",
+  "relatedCards": "126px to 106px desktop; 122px to 102.75px mobile; equal widths and unchanged fonts",
+  "checks": {
+    "typecheck": "PASS",
+    "focusedTests": "23/23 PASS",
+    "responsiveCases": [
+      {
+        "theme": "dark",
+        "width": 320,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 122,
+        "heightNow": 102.75,
+        "reductionPercent": 15.8,
+        "fontUnchanged": true
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 122,
+        "heightNow": 102.75,
+        "reductionPercent": 15.8,
+        "fontUnchanged": true
+      },
+      {
+        "theme": "dark",
+        "width": 768,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 126,
+        "heightNow": 106,
+        "reductionPercent": 15.9,
+        "fontUnchanged": true
+      },
+      {
+        "theme": "dark",
+        "width": 1024,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 126,
+        "heightNow": 106,
+        "reductionPercent": 15.9,
+        "fontUnchanged": true
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 126,
+        "heightNow": 106,
+        "reductionPercent": 15.9,
+        "fontUnchanged": true
+      },
+      {
+        "theme": "dark",
+        "width": 1920,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 126,
+        "heightNow": 106,
+        "reductionPercent": 15.9,
+        "fontUnchanged": true
+      },
+      {
+        "theme": "light",
+        "width": 320,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 122,
+        "heightNow": 102.75,
+        "reductionPercent": 15.8,
+        "fontUnchanged": true
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 122,
+        "heightNow": 102.75,
+        "reductionPercent": 15.8,
+        "fontUnchanged": true
+      },
+      {
+        "theme": "light",
+        "width": 768,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 126,
+        "heightNow": 106,
+        "reductionPercent": 15.9,
+        "fontUnchanged": true
+      },
+      {
+        "theme": "light",
+        "width": 1024,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 126,
+        "heightNow": 106,
+        "reductionPercent": 15.9,
+        "fontUnchanged": true
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 126,
+        "heightNow": 106,
+        "reductionPercent": 15.9,
+        "fontUnchanged": true
+      },
+      {
+        "theme": "light",
+        "width": 1920,
+        "mainUnchanged": true,
+        "cardWidthUnchanged": true,
+        "heightBefore": 126,
+        "heightNow": 106,
+        "reductionPercent": 15.9,
+        "fontUnchanged": true
+      }
+    ],
+    "overflowCases": 0,
+    "clippedPriceCases": 0,
+    "thumbnailSelected": true,
+    "autoplay": true,
+    "hoverPause": true,
+    "pageErrors": []
+  },
+  "limitations": "Actual local media files still unavailable; this check uses real UI fallback without substituting image responses. No screenshots or production build, as instructed.",
+  "mutations": "CSS and QA documentation only; no database, API, checkout, or price changes"
+}

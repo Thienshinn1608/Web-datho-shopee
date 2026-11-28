@@ -1,7 +1,13 @@
 node_modules/
 .next/
+.playwright-mcp/
+.tmp/
+img_check/
+.postgres-backup-test-*/
 .env
 .env.local
+.qa-private/
+.tmp/ui-preview-credentials.local.md
 data/
 *.sqlite
 *.sqlite-shm

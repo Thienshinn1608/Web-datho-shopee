@@ -1,0 +1,465 @@
+{
+  "scope": "Product detail thumbnails only: 125x90",
+  "checkedAt": "2026-11-20",
+  "preview": "http://localhost:3000",
+  "productRoute": "/san-pham/98b72e1c-ba28-492d-9876-6ac2ac3247f9",
+  "changes": [
+    "Only thumbnail sizing changed in ProductDetail.module.css",
+    "Two thumbnails 125x90; flex shrink retains their aspect ratio on smaller containers",
+    "Gap between thumbnails 10px; gap below main image 8px; no bottom margin/padding added"
+  ],
+  "measurements": [
+    {
+      "theme": "dark",
+      "width": 320,
+      "main": {
+        "width": 273,
+        "height": 215
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(255, 149, 10)"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "main": {
+        "width": 343,
+        "height": 236.546875
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(255, 149, 10)"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "main": {
+        "width": 332.015625,
+        "height": 280
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(255, 149, 10)"
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "main": {
+        "width": 335.375,
+        "height": 280
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(255, 149, 10)"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "main": {
+        "width": 355.328125,
+        "height": 280
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(255, 149, 10)"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "main": {
+        "width": 508.265625,
+        "height": 350.515625
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(255, 149, 10)"
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "main": {
+        "width": 273,
+        "height": 215
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(186, 73, 27)"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "main": {
+        "width": 343,
+        "height": 236.546875
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(185, 72, 27)"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "main": {
+        "width": 332.015625,
+        "height": 280
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(185, 72, 27)"
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "main": {
+        "width": 323.96875,
+        "height": 280
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(185, 72, 27)"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "main": {
+        "width": 347.453125,
+        "height": 280
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(185, 72, 27)"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "main": {
+        "width": 500.390625,
+        "height": 345.09375
+      },
+      "count": 2,
+      "thumbnails": [
+        {
+          "width": 125,
+          "height": 90
+        },
+        {
+          "width": 125,
+          "height": 90
+        }
+      ],
+      "thumbGap": 10,
+      "mainGap": 8,
+      "bottomGap": 0,
+      "overflow": false,
+      "thumbOverflow": false,
+      "active": [
+        "true",
+        "false"
+      ],
+      "border": "rgb(185, 72, 27)"
+    }
+  ],
+  "interactions": {
+    "checks": [
+      {
+        "width": 320,
+        "selected": [
+          "false",
+          "true"
+        ],
+        "mainSrc": "/api/media/products/44ab7288-cfd9-4595-8300-cc725f1c1faa",
+        "loaded": true,
+        "fit": "contain",
+        "thumbnailFit": [
+          "contain",
+          "contain"
+        ],
+        "activeBorder": "rgb(255, 149, 10)",
+        "accent": "#ff950a",
+        "activeShadow": "rgb(255, 149, 10) 0px 0px 0px 1px inset",
+        "urlUnchanged": true,
+        "scrollChange": 0
+      },
+      {
+        "width": 390,
+        "selected": [
+          "false",
+          "true"
+        ],
+        "mainSrc": "/api/media/products/44ab7288-cfd9-4595-8300-cc725f1c1faa",
+        "loaded": true,
+        "fit": "contain",
+        "thumbnailFit": [
+          "contain",
+          "contain"
+        ],
+        "activeBorder": "rgb(255, 149, 10)",
+        "accent": "#ff950a",
+        "activeShadow": "rgb(255, 149, 10) 0px 0px 0px 1px inset",
+        "urlUnchanged": true,
+        "scrollChange": 0
+      },
+      {
+        "width": 768,
+        "selected": [
+          "false",
+          "true"
+        ],
+        "mainSrc": "/api/media/products/44ab7288-cfd9-4595-8300-cc725f1c1faa",
+        "loaded": true,
+        "fit": "contain",
+        "thumbnailFit": [
+          "contain",
+          "contain"
+        ],
+        "activeBorder": "rgb(255, 149, 10)",
+        "accent": "#ff950a",
+        "activeShadow": "rgb(255, 149, 10) 0px 0px 0px 1px inset",
+        "urlUnchanged": true,
+        "scrollChange": 0
+      },
+      {
+        "width": 1440,
+        "selected": [
+          "false",
+          "true"
+        ],
+        "mainSrc": "/api/media/products/44ab7288-cfd9-4595-8300-cc725f1c1faa",
+        "loaded": true,
+        "fit": "contain",
+        "thumbnailFit": [
+          "contain",
+          "contain"
+        ],
+        "activeBorder": "rgb(255, 149, 10)",
+        "accent": "#ff950a",
+        "activeShadow": "rgb(255, 149, 10) 0px 0px 0px 1px inset",
+        "urlUnchanged": true,
+        "scrollChange": 0
+      }
+    ],
+    "realMedia": [
+      {
+        "url": "/api/media/products/501ca8c3-0aac-48f3-a328-d79198c6a4f1",
+        "status": 404
+      },
+      {
+        "url": "/api/media/products/44ab7288-cfd9-4595-8300-cc725f1c1faa",
+        "status": 404
+      }
+    ],
+    "pageErrors": [],
+    "imageResponsesReplacedOnlyInIsolatedBrowserForControlVerification": true
+  },
+  "sourceChecks": {
+    "eslint": "PASS",
+    "focusedTests": {
+      "passed": 23,
+      "failed": 0
+    },
+    "typecheck": "PASS"
+  },
+  "limitations": [
+    "No screenshots or production build were run, retaining current instructions.",
+    "The two original QA media URLs return 404. Image selection, contain rendering and gallery arrows were verified with image responses replaced only in an isolated browser context. Real media delivery is not marked PASS."
+  ]
+}

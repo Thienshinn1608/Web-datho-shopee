@@ -1,0 +1,22 @@
+.frame{--rail-width:264px;--home-gutter:clamp(40px,3.333vw,64px);min-height:100svh;background:var(--bg);color:var(--text)}
+.workspace{display:grid;grid-template-columns:var(--rail-width) minmax(0,1fr);align-items:start;min-width:0}
+.collapsed{--rail-width:76px}
+.stage{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-height:100svh;min-width:0}
+.frame>:global(footer[data-storefront-footer]){min-width:0;width:100%}
+:global(:root[data-theme='dark']) .frame{--rail-width:240px}
+:global(:root[data-theme='dark']) .collapsed{--rail-width:72px}
+.content{flex:1;min-height:0;padding:16px clamp(16px,2vw,28px) 64px;outline:none}
+.content>main{min-width:0}
+.skipLink{position:fixed;z-index:1000;left:calc(var(--rail-width) + 18px);top:8px;transform:translateY(-160%);padding:12px 16px;border-radius:7px;background:var(--accent-strong);color:#fff;font-size: 0.8125rem;text-decoration:none}
+.skipLink:focus{transform:none;outline:2px solid var(--text);outline-offset:3px}
+.frame :global(.motion-reveal){opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+.homeFrame .workspace{grid-template-columns:minmax(0,1fr)}
+:global(:root[data-theme='light']) .homeFrame{--bg:#f7f7f8;--surface:#fff;--surface-2:#eeeef0;--text:#242326;--text-muted:#646168;--border:#dedde1;--accent:#b9481b;--header-bg:#fff}
+.homeFrame .stage{grid-column:1;position:relative;isolation:isolate}
+:global(:root[data-theme='dark']) .homeFrame .stage::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 80% 420px at 50% 0%,rgba(255,149,10,0.16),transparent 72%),radial-gradient(ellipse 55% 420px at 90% 56%,rgba(255,149,10,0.08),transparent 70%)}
+.homeFrame .content{flex:none;width:min(calc(100% - var(--home-gutter)*2),1800px);margin-inline:auto;padding:24px 0 36px}
+.homeFrame .skipLink{left:var(--home-gutter)}
+@media(max-width:900px){.stage{grid-column:1}.content{padding-top:16px}.skipLink{left:16px}.frame{--home-gutter:24px}.workspace{grid-template-columns:minmax(0,1fr)}.homeFrame .content{padding:24px 0 72px}}
+@media(max-width:600px){.frame{--home-gutter:16px}.homeFrame .content{padding-top:20px;padding-bottom:64px}}
+@media(max-width:360px){.frame{--home-gutter:12px}}
+@media(prefers-reduced-motion:reduce){.stage{transition:none}}

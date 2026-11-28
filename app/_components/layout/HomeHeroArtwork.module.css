@@ -1,0 +1,21 @@
+.artwork {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.artwork img {
+  object-fit: cover;
+  object-position: 74% 50%;
+}
+.artwork::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(14, 13, 11, 0.85) 0%, rgba(14, 13, 11, 0.45) 34%, transparent 52%);
+}
+@media (max-width: 900px) {
+  .artwork img { object-position: 68% 60%; opacity: 0.55; }
+  .artwork::after { background: linear-gradient(180deg, rgba(14, 13, 11, 0.78) 0%, rgba(14, 13, 11, 0.45) 55%, rgba(14, 13, 11, 0.85) 100%); }
+}

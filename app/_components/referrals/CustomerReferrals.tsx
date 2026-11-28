@@ -1,0 +1,67 @@
+'use client';
+
+import { usePreferences } from '@/app/_components/layout/PreferencesProvider';
+
+import { useState, useSyncExternalStore } from 'react';
+import Link from 'next/link';
+import type { CustomerReferral, ReferralLedgerEntry, ReferralPage, ReferralPerson } from '@/lib/referrals/types';
+import { dateTime, errorMessage, money, useCommerceData } from '@/app/_components/commerce/client';
+import { MemberStatus, percent, ReferralIcon, ReferralLedger, ReferralPagination, referralRequest, ReferralStat } from './referral-ui';
+import styles from './referrals.module.css';
+import userStyles from './CustomerReferrals.module.css';
+
+const subscribeOrigin = () => () => {};
+const originSnapshot = () => window.location.origin;
+
+function ReferralHistory() {
+  const { t, locale } = usePreferences();
+  const [tab, setTab] = useState<'referred' | 'ledger'>('referred');
+  const [page, setPage] = useState(1);
+  const { data, error, loading, refresh } = useCommerceData<ReferralPage<ReferralPerson | ReferralLedgerEntry>>('/api/referrals/' + tab + '?page=' + page + '&pageSize=10');
+  return <section className={styles.panel} aria-labelledby="referral-history-title" aria-busy={loading}>
+    <div className={styles.panelHeading}><h2 id="referral-history-title"><ReferralIcon name="people" />{tab === 'referred' ? t("Danh sách khách được giới thiệu") : t("Lịch sử hoa hồng & sử dụng")}</h2><button className={styles.textButton} type="button" disabled={loading} onClick={() => void refresh()}><ReferralIcon name="refresh" />{" "}{t("Làm mới")}</button></div>
+    <div className={styles.tabs} aria-label={t("Nội dung giới thiệu")}><button type="button" aria-pressed={tab === 'referred'} onClick={() => { setTab('referred'); setPage(1); }}>{t("Khách được giới thiệu")}</button><button type="button" aria-pressed={tab === 'ledger'} onClick={() => { setTab('ledger'); setPage(1); }}>{t("Lịch sử giao dịch")}</button></div>
+    {loading && <p role="status" className={styles.empty}>{t("Đang tải lịch sử…")}</p>}{error && <p role="alert" className={styles.error}>{t(error)} <button type="button" disabled={loading} onClick={() => void refresh()}>{t("Thử lại")}</button></p>}
+    {!loading && !error && data && (data.items.length ? tab === 'ledger' ? <ReferralLedger items={data.items as ReferralLedgerEntry[]} /> : <div className={styles.tableScroll} tabIndex={0} role="region" aria-label={t("Khách được giới thiệu")}><table className={styles.table}><thead><tr><th>{t("Khách được giới thiệu")}</th><th>{t("Trạng thái")}</th><th>{t("Đơn thành công")}</th><th>{t("Hoa hồng")}</th><th>{t("Ngày tham gia")}</th></tr></thead><tbody>{(data.items as ReferralPerson[]).map(person => <tr key={person.id}><td><span className={styles.person}><span className={styles.avatar}><ReferralIcon name="people" /></span>{person.label}</span></td><td><span className={styles.badge} data-status={person.successfulOrders > 0 ? 'active' : 'pending'}>{person.successfulOrders > 0 ? t("Đã mua hàng") : t("Chưa có đơn thành công")}</span></td><td>{person.successfulOrders}</td><td className={styles.amount}>{money(person.commissionAmount, locale)}</td><td>{dateTime(person.joinedAt, locale)}</td></tr>)}</tbody></table></div> : <div className={styles.empty}><ReferralIcon name={tab === 'referred' ? 'people' : 'coins'} /><h3>{tab === 'referred' ? t("Bạn chưa có lượt giới thiệu") : t("Chưa có giao dịch hoa hồng")}</h3><p>{tab === 'referred' ? t("Chia sẻ mã hoặc liên kết để bạn bè tham gia. Kết quả hợp lệ sẽ xuất hiện tại đây.") : t("Các khoản chờ, được duyệt, sử dụng và đảo hoàn sẽ được ghi lại tại đây.")}</p></div>)}
+    {data && !error && <ReferralPagination page={data.page} pages={data.pageCount} loading={loading} onChange={setPage} label={t("Phân trang lịch sử giới thiệu")} />}
+  </section>;
+}
+
+export default function CustomerReferrals() {
+  const { t, locale } = usePreferences();
+  const { data, error, loading, refresh } = useCommerceData<CustomerReferral>('/api/referrals');
+  const [busy, setBusy] = useState(false), [notice, setNotice] = useState(''), [actionError, setActionError] = useState('');
+  const [acceptedVersion, setAcceptedVersion] = useState<number | null>(null);
+  const origin = useSyncExternalStore(subscribeOrigin, originSnapshot, () => '');
+  const program = data?.program, policy = program?.policy, member = data?.member, summary = data?.summary;
+  const shareLink = member && origin ? origin + '/dang-ky?ref=' + encodeURIComponent(member.code) : '';
+  const requiresAcceptance = Boolean(member?.status === 'active' && policy && member.acceptedPolicyId !== policy.id);
+  const canShare = Boolean(program?.capabilities.earn && member?.status === 'active' && !requiresAcceptance);
+  async function enroll() {
+    if (!program || acceptedVersion !== program.version || busy) return;
+    setBusy(true); setActionError(''); setNotice('');
+    try { await referralRequest('/api/referrals/enroll', { policyVersion: program.version, acceptTerms: true }); await refresh(); setAcceptedVersion(null); setNotice(member ? "Đã chấp nhận chính sách hiện hành. Mã giới thiệu của bạn được giữ nguyên." : "Bạn đã tham gia chương trình. Mã giới thiệu của bạn đã sẵn sàng."); }
+    catch (cause) { setActionError(errorMessage(cause)); await refresh(); }
+    finally { setBusy(false); }
+  }
+  async function copy(value: string) {
+    try { await navigator.clipboard.writeText(value); setActionError(''); setNotice('Đã sao chép.'); }
+    catch { setActionError("Trình duyệt chưa cho phép sao chép. Hãy chọn nội dung trong ô rồi sao chép thủ công."); }
+  }
+  return <main className={styles.root + ' ' + userStyles.page}>
+    <nav className={styles.breadcrumb} aria-label={t("Điều hướng vị trí")}><Link href="/khach-hang">{t("Tài khoản")}</Link><span aria-hidden="true">›</span><span aria-current="page">{t("Giới thiệu bạn bè & hoàn tiền")}</span></nav>
+    <div className={styles.hero}><span className={styles.heroIcon}><ReferralIcon name="people" /></span><div><h1>{t("Giới thiệu bạn bè & hoàn tiền")}</h1><p>{t("Mời bạn bè mua sắm tại ThienStore, theo dõi hoa hồng và dùng số dư theo chính sách chương trình.")}</p></div></div>
+    {loading && !data && <div className={styles.loading} role="status">{t("Đang tải chương trình giới thiệu…")}</div>}{error && <p className={styles.error} role="alert">{t(error)} <button type="button" disabled={loading} onClick={() => void refresh()}>{t("Thử lại")}</button></p>}
+    {actionError && <p className={styles.error} role="alert">{t(actionError)}</p>}{notice && <p className={styles.success} role="status">{t(notice)}</p>}
+    {data && <>
+      <div className={styles.stats}><ReferralStat icon="percent" label={t("Mức hoa hồng")} value={policy ? percent(policy.rateBps, locale) : t("Chưa công bố")} help={program?.enabled ? t("Theo sản phẩm đủ điều kiện") : t("Chương trình chưa mở")} accent /><ReferralStat icon="people" label={t("Người đã giới thiệu")} value={summary?.referredCount ?? '—'} help={t("Lượt giới thiệu được ghi nhận")} /><ReferralStat icon="wallet" label={t("Số dư hoàn tiền khả dụng")} value={summary ? money(summary.availableBalance, locale) : '—'} help={t("Có thể dùng cho đơn hàng hợp lệ")} accent /><ReferralStat icon="coins" label={t("Hoa hồng đã ghi nhận")} value={summary ? money(summary.netEarned, locale) : '—'} help={t("Sau các khoản đảo hoa hồng")} /></div>
+      <section className={styles.sharePanel} aria-labelledby="referral-code-title"><div className={styles.gift} aria-hidden="true"><svg viewBox="0 0 160 150" fill="none"><path d="m24 59 55-12 56 16-4 66-52 14-51-19-4-65Z" fill="#c45b1d" /><path d="m79 65 56-2-4 66-52 14V65Z" fill="#994719" /><path d="m18 48 64-12 61 17-8 21-57 13-60-21V48Z" fill="#ef913c" /><path d="m71 38 16 3-1 100-16-5V38Z" fill="#ffd389" /><path d="M81 35C38 44 45 4 65 13c12 4 16 22 16 22Zm0 0c2-15 17-31 27-22 16 15-7 24-27 22Z" fill="#ffb55b" /><path d="m12 30 6 5m113-13-4 8M9 102l8-2m128-1-8-3" stroke="#ff9e48" strokeWidth="3" /></svg></div><div className={styles.shareContent}><div className={styles.panelHeading}><div><h2 id="referral-code-title">{t("Mã giới thiệu của bạn")}</h2><p>{t("Chia sẻ mã hoặc liên kết để mời bạn bè mua sắm và nhận hoa hồng.")}</p></div>{member && <MemberStatus status={member.status} />}</div>
+        {member ? <><div className={styles.copyGrid}><label>{t("Mã giới thiệu")}{" "}<span className={styles.copyField}><input readOnly value={member.code} aria-label={t("Mã giới thiệu của bạn")} onFocus={event => event.target.select()} /><button type="button" disabled={!canShare} onClick={() => void copy(member.code)}><ReferralIcon name="copy" />{" "}{t("Sao chép")}</button></span></label><label>{t("Liên kết giới thiệu")}{" "}<span className={styles.copyField}><input readOnly value={shareLink} aria-label={t("Liên kết giới thiệu")} onFocus={event => event.target.select()} /><button type="button" disabled={!canShare || !shareLink} onClick={() => void copy(shareLink)}><ReferralIcon name="copy" />{" "}{t("Sao chép")}</button></span></label></div>{!canShare && <p className={styles.hint}>{requiresAcceptance ? t("Chính sách đã thay đổi. Đọc điều kiện và xác nhận bên dưới để tiếp tục giới thiệu và sử dụng số dư.") : t("Mã hiện không nhận lượt giới thiệu mới. Số dư và lịch sử đã ghi nhận vẫn được hiển thị để đối soát.")}</p>}</> : !program?.enabled || !policy ? <p className={styles.hint}>{t("Chương trình hiện chưa mở đăng ký. Khi có chính sách được công bố, bạn có thể tham gia ngay tại đây.")}</p> : null}{(!member || (member.status === 'active' && requiresAcceptance)) && program?.enabled && policy && <div className={styles.enroll}><label className={styles.check}><input type="checkbox" checked={acceptedVersion === program.version} onChange={event => setAcceptedVersion(event.target.checked ? program.version : null)} disabled={busy} /><span>{t("Tôi đã đọc điều kiện bên dưới và hiểu hoa hồng có thể bị đảo khi đơn hoàn tiền, kể cả số dư đã sử dụng.")}</span></label><button type="button" className={styles.primary} disabled={busy || acceptedVersion !== program.version} onClick={() => void enroll()}>{busy ? t("Đang xác nhận…") : member ? t("Chấp nhận chính sách hiện hành") : t("Tham gia & tạo mã giới thiệu")}</button></div>}
+      </div></section>
+      <section className={styles.steps} aria-labelledby="referral-steps-title"><h2 id="referral-steps-title">{t("Chương trình hoạt động")}{" "}<br />{" "}{t("như thế nào?")}</h2>{[{ icon: 'share' as const, title: t("Chia sẻ"), text: t("Gửi mã hoặc liên kết giới thiệu cho bạn bè.") }, { icon: 'cart' as const, title: t("Mua hàng"), text: policy ? t("Đơn hợp lệ được ghi nhận. Hoa hồng chờ đối soát ") + policy.holdDays + t(" ngày theo chính sách.") : t("Hoa hồng chỉ được ghi nhận khi có chính sách và đơn hàng hợp lệ.") }, { icon: 'wallet' as const, title: t("Sử dụng hoàn tiền"), text: t("Dùng số dư khả dụng cho đơn hàng tiếp theo theo hạn mức chương trình.") }].map((step, index) => <div key={step.title}><span className={styles.icon}><ReferralIcon name={step.icon} /></span><span><b><i>{index + 1}</i>{step.title}</b><p>{step.text}</p></span></div>)}</section>
+      <section className={styles.balance}><span className={styles.icon}><ReferralIcon name="wallet" /></span><div><h2>{t("Sử dụng số dư hoàn tiền")}</h2><p>{summary ? <>{t("Bạn có")}{" "}<strong>{money(summary.availableBalance, locale)}</strong> {t("khả dụng ·")}{" "}{money(summary.pendingEarned, locale)} {t("đang chờ đối soát.")}</> : t("Số dư sẽ xuất hiện khi bạn tham gia chương trình và có hoa hồng hợp lệ.")}{summary && summary.debtBalance > 0 && <> {t("Khoản cần bù trừ do đảo hoa hồng:")}{" "}<strong>{money(summary.debtBalance, locale)}</strong>.</>}</p></div>{program?.capabilities.spend && member?.status === 'active' && !requiresAcceptance && summary && summary.availableBalance > 0 ? <Link href="/gio-hang" className={styles.primary}><ReferralIcon name="cart" />{" "}{t("Dùng cho đơn hàng tiếp theo")}</Link> : <Link href="/san-pham" className={styles.secondary}>{t("Khám phá sản phẩm")}</Link>}</section>
+      {member && <ReferralHistory key={member.id} />}
+      <section className={styles.panel} aria-labelledby="referral-policy-title"><div className={styles.panelHeading}><h2 id="referral-policy-title"><ReferralIcon name="policy" />{" "}{t("Điều kiện chương trình")}</h2><span className={styles.badge} data-status={program?.enabled ? 'active' : 'suspended'}>{program?.enabled ? t("Đang mở") : t("Tạm dừng")}</span></div>{policy ? <><p className={styles.terms}>{policy.terms}</p><dl className={styles.policyFacts}><div><dt>{t("Hoa hồng tối đa / sản phẩm")}</dt><dd>{money(policy.maxReward, locale)}</dd></div><div><dt>{t("Thời gian chờ")}</dt><dd>{policy.holdDays} {t("ngày")}</dd></div><div><dt>{t("Số dư dùng tối đa / đơn")}</dt><dd>{percent(policy.maxSpendBps, locale)}</dd></div><div><dt>{t("Phạm vi")}</dt><dd>{policy.productKind === 'all' ? t("Tất cả ACC") : policy.productKind === 'digital' ? t("ACC không định kỳ") : t("ACC có thời hạn")}{policy.includeRenewals ? t(", có gia hạn hợp lệ") : t(", không gồm gia hạn")}</dd></div></dl><p className={styles.hint}>{t("Không tự giới thiệu. Đơn bị hủy hoặc hoàn tiền không giữ nguyên hoa hồng; khoản đã sử dụng có thể tạo dư nợ được bù trừ bằng thu nhập sau. Chương trình hiện hỗ trợ dùng số dư mua hàng, chưa hỗ trợ rút tiền mặt.")}</p></> : <p className={styles.hint}>{t("Chưa có chính sách hoa hồng được công bố. Không áp dụng tỷ lệ minh họa hoặc số dư tạm tính.")}</p>}</section>
+    </>}
+  </main>;
+}

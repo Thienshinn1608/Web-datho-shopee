@@ -1,0 +1,43 @@
+.input[type='text'][autocomplete='one-time-code'] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--surface-2);
+  font-family: inherit;
+  font-size: 1.625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  text-align: center;
+  letter-spacing: .32em;
+  text-indent: .32em;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.input[type='text'][autocomplete='one-time-code']:placeholder-shown {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-indent: 0;
+}
+
+.input[type='text'][autocomplete='one-time-code']::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.input[type='text'][autocomplete='one-time-code']:focus-visible {
+  border-color: var(--accent);
+  outline: 3px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input { transition: none; }
+}

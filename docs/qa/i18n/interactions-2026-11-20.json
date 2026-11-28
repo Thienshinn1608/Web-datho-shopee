@@ -1,0 +1,464 @@
+{
+  "checkedAt": "2026-11-20T14:37:59.371Z",
+  "checks": [
+    {
+      "name": "Homepage VI → EN → VI without document reload",
+      "status": "FAIL",
+      "error": "expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('html')\nExpected: \"vi\"\nReceived: \"en\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('html') with timeout 5000ms\n  - waiting for locator('html')\n    13 × locator resolved to <html lang=\"en\" data-theme=\"dark\" class=\"__variable_87bada\">…</html>\n       - unexpected value \"en\"\n"
+    },
+    {
+      "name": "Homepage support dialog and profile menu follow English",
+      "status": "PASS"
+    },
+    {
+      "name": "Product detail language switching preserves price, selection and document",
+      "status": "PASS",
+      "priceUnchanged": true,
+      "stockUnchanged": true
+    },
+    {
+      "name": "Admin product editor, translation panel and deletion dialog use English",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin category editor and confirmation dialog use English",
+      "status": "PASS"
+    },
+    {
+      "name": "Voucher add/edit modal and fees use English",
+      "status": "PASS"
+    },
+    {
+      "name": "Staff permission labels and role modal use English",
+      "status": "PASS"
+    },
+    {
+      "name": "Notifications translate system templates and preserve authored announcements",
+      "status": "PASS",
+      "notificationCount": 8
+    },
+    {
+      "name": "/ EN dark 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "name": "/ EN dark 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "dark"
+    },
+    {
+      "name": "/ EN dark 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "name": "/ EN light 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "name": "/ EN light 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "light"
+    },
+    {
+      "name": "/ EN light 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "name": "/san-pham EN dark 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "name": "/san-pham EN dark 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "dark"
+    },
+    {
+      "name": "/san-pham EN dark 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "name": "/san-pham EN light 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "name": "/san-pham EN light 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "light"
+    },
+    {
+      "name": "/san-pham EN light 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "name": "/san-pham/goi-hoc-tap-qa EN dark 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "name": "/san-pham/goi-hoc-tap-qa EN dark 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "dark"
+    },
+    {
+      "name": "/san-pham/goi-hoc-tap-qa EN dark 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "name": "/san-pham/goi-hoc-tap-qa EN light 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "name": "/san-pham/goi-hoc-tap-qa EN light 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "light"
+    },
+    {
+      "name": "/san-pham/goi-hoc-tap-qa EN light 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "name": "/dat-ho EN dark 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "name": "/dat-ho EN dark 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "dark"
+    },
+    {
+      "name": "/dat-ho EN dark 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "name": "/dat-ho EN light 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "name": "/dat-ho EN light 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "light"
+    },
+    {
+      "name": "/dat-ho EN light 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "name": "/gio-hang EN dark 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "name": "/gio-hang EN dark 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "dark"
+    },
+    {
+      "name": "/gio-hang EN dark 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "name": "/gio-hang EN light 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "name": "/gio-hang EN light 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "light"
+    },
+    {
+      "name": "/gio-hang EN light 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "name": "/thong-tin-tai-khoan EN dark 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "name": "/thong-tin-tai-khoan EN dark 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "dark"
+    },
+    {
+      "name": "/thong-tin-tai-khoan EN dark 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "name": "/thong-tin-tai-khoan EN light 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "name": "/thong-tin-tai-khoan EN light 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "light"
+    },
+    {
+      "name": "/thong-tin-tai-khoan EN light 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "name": "/admin EN dark 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin EN dark 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin EN dark 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin EN light 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "name": "/admin EN light 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "light"
+    },
+    {
+      "name": "/admin EN light 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/products EN dark 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/products EN dark 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/products EN dark 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/products EN light 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/products EN light 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/products EN light 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/shopee-vouchers EN dark 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/shopee-vouchers EN dark 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/shopee-vouchers EN dark 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/shopee-vouchers EN light 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/shopee-vouchers EN light 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/shopee-vouchers EN light 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/staff EN dark 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/staff EN dark 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/staff EN dark 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/staff EN light 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/staff EN light 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/staff EN light 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/knowledge EN dark 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/knowledge EN dark 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/knowledge EN dark 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "name": "/admin/knowledge EN light 390px",
+      "status": "PASS",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/knowledge EN light 768px",
+      "status": "PASS",
+      "width": 768,
+      "theme": "light"
+    },
+    {
+      "name": "/admin/knowledge EN light 1440px",
+      "status": "PASS",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "name": "/dang-nhap English auth without storefront chrome",
+      "status": "PASS",
+      "heading": "Welcomeback."
+    },
+    {
+      "name": "/dang-ky English auth without storefront chrome",
+      "status": "PASS",
+      "heading": "Shopwith ease."
+    },
+    {
+      "name": "/quen-mat-khau English auth without storefront chrome",
+      "status": "PASS",
+      "heading": "Regain\naccess with ease."
+    },
+    {
+      "name": "/admin/login English auth without storefront chrome",
+      "status": "PASS",
+      "heading": "Manage orders.Clear operations."
+    },
+    {
+      "name": "No browser exceptions or client translation-provider requests",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "translationRequests": [],
+  "screenshotsTaken": false
+}

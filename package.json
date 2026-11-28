@@ -1,2 +1,40 @@
-{"name":"shopee-request-site","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"next dev","build":"next build","start":"next start","test":"node --test --experimental-strip-types tests/*.test.ts","backup:db":"node --experimental-strip-types scripts/backup-db.mjs","restore:db":"node --experimental-strip-types scripts/restore-db.mjs"},"dependencies":{"next":"^16.0.0","react":"^19.0.0","react-dom":"^19.0.0"},"devDependencies":{"@types/node":"^24.0.0","@types/react":"^19.0.0","@types/react-dom":"^19.0.0","typescript":"^5.0.0"},"engines":{"node":">=24.15.0"}}
-
+{
+    "name": "shopee-request-site",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "test": "node --test --experimental-strip-types tests",
+        "backup:db": "node --experimental-strip-types scripts/backup-db.mjs",
+        "restore:db": "node --experimental-strip-types scripts/restore-db.mjs",
+        "backup:postgres": "node --experimental-strip-types scripts/postgres-backup.mjs",
+        "restore:postgres": "node --experimental-strip-types scripts/postgres-restore.mjs",
+        "translate:products": "node --experimental-strip-types scripts/translation-worker.mjs",
+        "typecheck": "tsc --noEmit --incremental false",
+        "lint": "eslint app lib scripts tests next.config.ts --max-warnings 0"
+    },
+    "dependencies": {
+        "next": "^16.4.5",
+        "nodemailer": "^10.2.1",
+        "pg": "^8.23.1",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "sharp": "^0.35.5"
+    },
+    "devDependencies": {
+        "@types/node": "^24.0.0",
+        "@types/nodemailer": "^8.0.2",
+        "@types/pg": "^8.23.1",
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "eslint": "10.15.0",
+        "eslint-config-next": "16.4.5",
+        "typescript": "^5.0.0"
+    },
+    "engines": {
+        "node": ">=24.15.0"
+    }
+}

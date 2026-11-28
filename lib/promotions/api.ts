@@ -1,0 +1,5 @@
+import type { PostgresPromotionStore } from '../storage/postgres-promotions.ts';
+import { PromotionError,promotionVersion,type PromotionFilters } from './types.ts';
+function page(params: URLSearchParams,key: string,fallback: number,max: number) { const value=params.get(key); if (value===null) return fallback; if (!/^\d{1,7}$/.test(value) || Number(value)<1) throw new PromotionError('Phân trang khuyến mãi không hợp lệ.'); return Math.min(Number(value),max); }
+export function readPromotions(store: PostgresPromotionStore,params: URLSearchParams) { return store.listPromotions({ ...(params.has('status') ? {status: params.get('status') as PromotionFilters['status']} : {}),...(params.has('search') ? {search: params.get('search')!} : {}) },page(params,'page',1,1_000_000),page(params,'pageSize',20,100)); }
+export function mutatePromotion(store: PostgresPromotionStore,id: string,data: Record<string,unknown>,actorId: string) { if (data.action==='update') return store.savePromotion(data,id,actorId); if (data.action==='archive') return store.archivePromotion(id,promotionVersion(data.expectedVersion),actorId); throw new PromotionError('Thao tác khuyến mãi không hợp lệ.'); }

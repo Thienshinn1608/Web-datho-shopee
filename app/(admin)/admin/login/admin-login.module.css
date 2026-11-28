@@ -1,0 +1,4 @@
+.preferences { display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-bottom:22px; }
+.forgotLink { display: inline-flex; align-items: center; justify-self: end; min-height: 36px; margin-top: -6px; color: var(--accent); font-size: 0.9375rem; line-height: 1.5; text-decoration: none; }
+.forgotLink:hover { text-decoration: underline; }
+.resetNote { margin: 16px 0 0; color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; }

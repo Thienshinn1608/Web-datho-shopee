@@ -1,0 +1,54 @@
+.statSymbol { font-size: 1.9375rem; line-height: 1; }
+.securityNotice { margin: 0; padding: 12px 15px; border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border)); border-radius: 8px; color:var(--text-muted); background:var(--surface); font-size: 0.875rem; line-height: 1.7; }
+.staffIdentity { display: flex; align-items: center; gap: 10px; min-width: 150px; }
+.staffIdentity strong { font-size: 0.875rem; }
+.roleBadge { display: inline-block; padding: 5px 8px; border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border)); border-radius: 8px; color:color-mix(in srgb,var(--text) 78%,var(--accent)); background:color-mix(in srgb,var(--accent) 12%,var(--surface)); white-space: nowrap; }
+.rowActions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 115px; }
+.roleColumns { display: grid; grid-template-columns: 235px minmax(0,1fr); gap: 15px; align-items: start; }
+.roles > button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: calc(100% - 16px); margin: 5px 8px; min-height: 43px; padding: 10px; border:1px solid transparent; border-radius: 7px; color:var(--text); background:transparent; text-align: left; font-size: 0.875rem; }
+.roles > button > span { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.roles > button > span > span { color:var(--accent); font-size: 1.1875rem; }
+.roles > button small { width: 100%; color:var(--text-muted); font-size: 0.875rem; }
+.roles > button b { padding: 3px 7px; border-radius: 12px; color:var(--text); background:var(--surface-2); font-size: 0.875rem; }
+.roles > button.selectedRole { border-color:color-mix(in srgb,var(--accent) 45%,var(--border)); color:var(--text); background:color-mix(in srgb,var(--accent) 12%,var(--surface)); }
+.roles > button:last-child { margin-bottom: 12px; }
+.permissionPanel { padding: 18px; }
+.permissionHeading { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 13px; margin-bottom: 18px; }
+.permissionHeading h2 { margin: 0 0 7px; font-size: 1.1875rem; }
+.permissionHeading p { margin: 0; color:var(--text-muted); font-size: 0.875rem; line-height: 1.8; }
+.permissionGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 10px; }
+.permissionGrid > div { padding: 13px; border:1px solid var(--border); border-radius: 9px; background:var(--surface); }
+.permissionGrid h3 { margin: 0 0 15px; color:var(--text); font-size: 0.875rem; }
+.permission { display: flex; align-items: start; gap: 7px; margin: 10px 0; color:var(--text-muted); font-size: 0.875rem; line-height: 1.7; }
+.permission > span { display: grid; flex: 0 0 15px; place-items: center; width: 15px; height: 15px; margin-top: 1px; border:1px solid var(--border); border-radius: 3px; color:var(--text-muted); line-height: 1; }
+.permission[data-allowed=true] { color:var(--text); }
+.permission[data-allowed=true] > span { border-color:color-mix(in srgb,var(--accent) 45%,var(--border)); color:var(--on-accent-surface); background:var(--accent); }
+.noRoles { margin: 0; padding: 17px; color:var(--text-muted); font-size: 0.875rem; line-height: 1.8; }
+.audit ul { margin: 0; padding: 0 15px; list-style: none; }
+.audit li { display: grid; grid-template-columns: 1fr 120px minmax(100px,1fr) 120px; gap: 12px; align-items: center; padding: 14px 0; border-bottom:1px solid var(--border); font-size: 0.875rem; }
+.audit li:last-child { border-bottom:0; }
+.audit strong { font-size: 0.875rem; }
+.audit span, .audit code, .audit time { color:var(--text-muted); overflow-wrap: anywhere; }
+.modal { width: min(780px,calc(100vw - 28px)); max-width: 780px; max-height: calc(100dvh - 32px); margin: auto; padding: 23px; border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border)); border-radius: 13px; color:var(--text); background:var(--surface); box-shadow: 0 24px 80px #000a; color-scheme:inherit; }
+.modal::backdrop { background:#05080dcf; }
+.modal > div:first-child { margin-bottom: 22px; }
+.modal :focus-visible { outline:2px solid color-mix(in srgb,var(--accent) 45%,var(--border)); outline-offset: 3px; }
+.modal button { cursor: pointer; font: inherit; }
+.modal button:disabled { cursor: not-allowed; opacity: .5; }
+.modal fieldset { min-width: 0; padding: 12px; border:1px solid var(--border); border-radius: 8px; }
+.modal legend { padding: 0 4px; color:var(--text); font-size: 0.875rem; }
+.permissionEditor { display: grid; gap: 16px; min-width: 0; }
+.permissionToolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); }
+.permissionToolbar output { color: var(--text-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.permissionEditorGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 16px; }
+.modal .permissionEditorGrid > fieldset { margin: 0; padding: 8px 12px; }
+.modal label.permissionCheckbox { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; color:var(--text); font-size: 0.875rem; line-height: 1.6; cursor: pointer; }
+.modal .permissionCheckbox > input[type=checkbox] { display: block; flex: 0 0 18px; width: 18px; height: 18px; min-height: 18px; margin: 0; padding: 0; accent-color: var(--accent); }
+.permissionCheckbox > span { min-width: 0; overflow-wrap: anywhere; }
+@media(max-width:600px) { .permissionEditorGrid { grid-template-columns: minmax(0,1fr); } }
+.modalError { margin: 0; padding: 11px; border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border)); border-radius: 7px; color:color-mix(in srgb,var(--text) 78%,var(--accent)); background:color-mix(in srgb,var(--accent) 12%,var(--surface)); font-size: 0.875rem; line-height: 1.7; }
+.passwordInput { display: flex; align-items: center; gap: 7px; }
+.passwordInput button { align-self: stretch; padding: 7px 12px; border:1px solid var(--border); border-radius: 7px; color:var(--text); background:var(--surface-2); font-size: 0.875rem; }
+@media(min-width:1700px) { .permissionGrid { grid-template-columns: repeat(6,minmax(0,1fr)); } }
+@media(max-width:1100px) { .roleColumns { grid-template-columns: minmax(0,1fr); } .roles { display: flex; flex-wrap: wrap; padding-bottom: 8px; } .roles > div { width: 100%; } .roles > button { flex: 1 1 170px; width: auto; } .roles > button:last-child { margin-bottom: 5px; } }
+@media(max-width:600px) { .permissionGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .permissionPanel { padding: 13px; } .permissionHeading h2 { font-size: 1.0625rem; } .permissionGrid > div { padding: 10px; } .permission { font-size: 0.875rem; } .permissionGrid h3 { font-size: 0.875rem; } .audit li { grid-template-columns: 1fr 1fr; gap: 8px; } .audit code { grid-column: span 2; grid-row: 2; font-size: 0.875rem; } .audit time { text-align: right; } .modal { padding: 17px; } .modal .permissionGrid { grid-template-columns: minmax(0,1fr); } .securityNotice { font-size: 0.875rem; } }

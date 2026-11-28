@@ -1,0 +1,106 @@
+{
+  "checkedAt": "2026-11-20T14:44:16.751Z",
+  "routes": [
+    {
+      "pattern": "/don-hang/[id]",
+      "locale": "vi",
+      "width": 390,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    },
+    {
+      "pattern": "/don-hang/[id]",
+      "locale": "vi",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    },
+    {
+      "pattern": "/don-hang/[id]",
+      "locale": "vi",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    },
+    {
+      "pattern": "/don-hang/[id]",
+      "locale": "en",
+      "width": 390,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    },
+    {
+      "pattern": "/don-hang/[id]",
+      "locale": "en",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    },
+    {
+      "pattern": "/don-hang/[id]",
+      "locale": "en",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    },
+    {
+      "pattern": "/noi-dung/[slug]",
+      "locale": "vi",
+      "width": 390,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    },
+    {
+      "pattern": "/noi-dung/[slug]",
+      "locale": "vi",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    },
+    {
+      "pattern": "/noi-dung/[slug]",
+      "locale": "vi",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    },
+    {
+      "pattern": "/noi-dung/[slug]",
+      "locale": "en",
+      "width": 390,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    },
+    {
+      "pattern": "/noi-dung/[slug]",
+      "locale": "en",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    },
+    {
+      "pattern": "/noi-dung/[slug]",
+      "locale": "en",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "residual": []
+    }
+  ],
+  "unavailableFixtures": [
+    "/admin/requests/[id]"
+  ],
+  "pageErrors": [],
+  "screenshotsTaken": false
+}

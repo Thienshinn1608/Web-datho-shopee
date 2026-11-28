@@ -1,6 +1,11 @@
 import type { NextConfig } from 'next';
+import { fileURLToPath } from 'node:url';
 const nextConfig: NextConfig = {
+  devIndicators: false,
   distDir: process.env.NEXT_BUILD_DIR || '.next',
+  outputFileTracingIncludes: { '/*': ['./lib/storage/postgres-migrations/*.sql'] },
+  outputFileTracingExcludes: { '/*': ['./.env*', './.qa-private/**/*', './data/**/*', './docs/qa/**/*', './img_check/**/*', './.git/**/*'] },
+  turbopack: { root: fileURLToPath(new URL('.', import.meta.url)) },
   experimental: { cpus: 1 },
   async headers() {
     const headers = [
